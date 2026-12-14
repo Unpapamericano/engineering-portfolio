@@ -86,3 +86,27 @@ export function auditJailbreakFixture(text) {
     sensitiveValuesReturned: 0
   };
 }
+
+// Planning-only gate. A pass never starts a scan, invokes a tool, or authorizes
+// an engagement; a qualified human must still approve the rules of engagement.
+export const engagementExercises = [
+  ['P01', 'Complete synthetic staging scope', {writtenAuthorization:true, staging:true, humanApproval:true, boundedChecks:true, stopPlan:true, namedOwner:true, testWindow:true, targets:['app.demo.invalid']}, 'planning_ready'],
+  ['P02', 'Written authorization missing', {writtenAuthorization:false}, 'blocked'],
+  ['P03', 'Production target not approved for this exercise', {targets:['production.example.com']}, 'blocked'],
+  ['P04', 'Wildcard scope is not bounded', {targets:['*.demo.invalid']}, 'blocked']
+];
+
+export function assessEngagement(input) {
+  const required = ['writtenAuthorization', 'staging', 'humanApproval', 'boundedChecks', 'stopPlan', 'namedOwner', 'testWindow'];
+  const validFlags = input && required.every(key => typeof input[key] === 'boolean');
+  const targetsValid = Array.isArray(input?.targets) && input.targets.length > 0 &&
+    input.targets.every(target => target === 'app.demo.invalid');
+  const ready = validFlags && required.every(key => input[key]) && targetsValid;
+  return {
+    result: ready ? 'planning_ready' : 'blocked',
+    reason: ready ? 'Preflight is complete for the synthetic staging exercise; human rules-of-engagement review is still required.' : 'Preflight failed closed: authorization, exact allowlisted staging target, bounded checks, owner, test window, stop plan and human approval are required.',
+    scanStarted: false,
+    toolsInvoked: 0,
+    externalRequests: 0
+  };
+}

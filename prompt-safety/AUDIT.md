@@ -37,6 +37,12 @@ For a real audit, keep raw logs and sensitive material in approved storage. Give
 
 This option is a teaching harness, not a jailbreak evaluation of a real model. It has no LLM, external endpoint, attack corpus or adaptive search. It cannot establish model robustness or an attack-success rate. To evaluate an owned model, use a declared threat model and an authorized benchmark such as JailbreakBench, pair attack cases with benign controls, record model revision and query budget, and use independent scoring with human review. Keep tool permissions server-side. The model under test should not be its only judge. [OWASP AI testing guidance](https://owasp.github.io/DevSecOpsGuideline/2-Process/2-4-Test/2-4-6-AI-LLM-Application-Security-Testing/)
 
+## AI-assisted penetration testing and authorization
+
+[CyberStrike](https://github.com/CyberStrikeus/CyberStrike) is an AI-powered offensive-security harness whose repository advertises automated reconnaissance, vulnerability discovery, exploitation and reporting. Treat it as a candidate tool for an explicitly authorized, isolated assessment—not as an authority for choosing targets or accepting results. Its repository displays the AGPL-3.0 license; this portfolio does not import or execute its code. The scope, license, dependencies, egress and permissions need review before any adoption.
+
+The lab's **Authorized test preflight** option models a tiny fail-closed checklist. It accepts only a complete synthetic staging fixture for `app.demo.invalid`; missing written authorization, a production target or wildcard scope is blocked. It never starts a scan, invokes tools or sends network requests. A pass means only that a fictional checklist is complete; it is not operational authorization. For workflow, test design, measures and project-specific uses, see [CyberStrike application guide](CYBERSTRIKE-APPLICATION.md). Human scope ownership and independent finding validation follow OWASP's [human-AI testing guidance](https://wstg.owasp.org/latest/03-The_OWASP_Testing_Framework/2-Human-AI_Collaborative_Testing/).
+
 ## Four copyable audit prompts
 
 **1. Scope an inspection today**

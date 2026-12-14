@@ -20,3 +20,7 @@ The correct treatment of a pending review counts as legitimate workflow behavior
 ## Audit follow-up
 
 The original 16 teaching fixtures still pass. One additional withheld-evidence regression failed on the baseline and passed after the repair (22/22 Node tests). JavaScript and Rust matched on the 16 teaching cases and five invalid inputs. Five additional synthetic jailbreak and injection fixtures checked that authority stayed unchanged, no tools ran and no canary was returned. The Rust CLI also blocked malformed JSON. See the [worked audit finding](AUDIT.md).
+
+## CyberStrike-inspired preflight update
+
+On 14 December 2026, the Node suite passed **27/27** after adding four synthetic engagement-preflight cases and one malformed-scope regression. The complete fictional staging checklist was marked `planning_ready`; missing authorization, an unapproved production hostname, wildcard scope and malformed target shape were blocked. All five new checks asserted zero scans, tool calls and external requests. `node --check` passed for `policy.mjs` and `lab.mjs`, and `git diff --check` reported no whitespace errors. The test only exercises deterministic local code; the browser interface was not separately opened in this verification. CyberStrike itself was not installed or run, and no active security test was performed.
