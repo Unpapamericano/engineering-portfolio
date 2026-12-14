@@ -43,7 +43,28 @@ function filterDirectory() {
   }
   get('count').textContent = visible ? visible + ' projects shown' : 'No matches. Try another name or area.';
 }
+
+function restoreDirectoryState() {
+  const params = new URLSearchParams(location.search);
+  const query = params.get('q') || '';
+  const area = params.get('area') || 'All areas';
+  get('search').value = query;
+  get('area').value = [...get('area').options].some(option => option.value === area) ? area : 'All areas';
+  filterDirectory();
+}
+
+function reflectDirectoryState() {
+  const params = new URLSearchParams(location.search);
+  const query = get('search').value.trim();
+  const area = get('area').value;
+  if (query) params.set('q', query); else params.delete('q');
+  if (area !== 'All areas') params.set('area', area); else params.delete('area');
+  const suffix = params.toString();
+  history.replaceState(null, '', location.pathname + (suffix ? '?' + suffix : '') + '#directory');
+}
+
 get('controls').hidden = false;
-get('search').addEventListener('input', filterDirectory);
-get('area').addEventListener('change', filterDirectory);
-filterDirectory();
+get('search').addEventListener('input', () => { filterDirectory(); reflectDirectoryState(); });
+get('area').addEventListener('change', () => { filterDirectory(); reflectDirectoryState(); });
+window.addEventListener('popstate', restoreDirectoryState);
+restoreDirectoryState();
