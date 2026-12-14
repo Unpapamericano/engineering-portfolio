@@ -13,7 +13,7 @@ GROUPS = {"Research": "#843f73", "Analytics": "#a94c29", "Systems": "#21588a", "
 POSITIONS = {
     "Research": [(279,64),(211,81),(155,122),(303,128),(220,148),(119,186)],
     "Analytics": [(165,226),(262,204),(293,268),(206,291),(258,343),(166,321),(296,390)],
-    "Systems": [(356,66),(420,82),(482,124),(347,138),(416,153),(519,187),(471,221)],
+    "Systems": [(356,66),(420,82),(482,124),(347,138),(416,153),(519,187),(471,221),(359,295)],
     "Interfaces": [(359,212),(405,255),(497,268),(344,299),(445,321),(382,356),(341,389),(403,401)],
 }
 def rows(name):
@@ -48,6 +48,8 @@ def page(filename, title, summary, body, js=False):
 <main id="content">{body}</main><footer>Doncho Panayotov · Engineering portfolio</footer></body></html>''', encoding="utf-8")
 
 def source_url(key, p):
+    if p["source"].startswith("site:"):
+        return "../" + quote(p["source"][5:])
     if p["source"].startswith("#"):
         return "../index.html" + p["source"]
     return f"https://github.com/Unpapamericano/{key}/blob/HEAD/{quote(p['source'])}"
@@ -55,8 +57,9 @@ def source_url(key, p):
 for key, p in items.items():
     group, title = p["group"], h(p["title"])
     evidence = source_url(key, p)
-    source_label = 'View public case study' if p["source"].startswith("#") else "Inspect " + h(p["source"])
-    repo = '' if p["source"].startswith("#") else f'<a href="https://github.com/Unpapamericano/{key}">Repository ↗</a>'
+    local_source = p["source"].startswith("site:")
+    source_label = 'View public case study' if p["source"].startswith("#") else ('Inspect local source' if local_source else "Inspect " + h(p["source"]))
+    repo = '' if p["source"].startswith(("#", "site:")) else f'<a href="https://github.com/Unpapamericano/{key}">Repository ↗</a>'
     related = ''.join(f'<li><a href="{link(k)}">{h(items[k]["title"])}</a><p>{h(why)}</p></li>' for k, why in neighbors[key])
     page(link(key), p["title"], p["purpose"], f'''<a href="index.html#directory">← All projects</a>
 <div class="detail" style="--tone:{GROUPS[group]}"><p class="kicker">{group} / {h(p["status"])}</p>
@@ -96,4 +99,10 @@ page("index.html","Project atlas","Explore Doncho Panayotov’s projects by engi
 <p class="lead">Explore how research, analytics, systems and interfaces connect across my work. Select a neuron to see its project and connections, then open the project for evidence. Lines mark shared techniques or use cases.</p>
 <div class="plate"><div class="drawing"><div class="legend">{legend}</div>{diagram}</div>
 <aside aria-live="polite"><p class="kicker" id="tag">{p["group"]} / {p["status"]}</p><h2 id="selected">{p["title"]}</h2><p id="purpose">{p["purpose"]}</p><a id="open" class="button" href="{link(first)}">Explore project →</a><p id="connections"></p></aside></div>
+<section class="security-overview" id="defensive-security"><p class="kicker">Shared capability / Security engineering</p><h2>Defensive security across the project network</h2>
+<p>One evidence-first security workflow connects the scientific agent, job platform, Polars API and the portfolio site. It helps each project turn sanitized audit evidence into ranked review work, identify trust-boundary bottlenecks, and prepare human-owned remediation. The prototype is read-only: it does not scan, exploit, patch or contain systems.</p>
+<ul><li><a href="defensive-security-agent.html">Defensive Security Evidence Agent</a> — local library and deterministic review workflow.</li>
+<li><a href="../security-defense/RESEARCH.md">Research and source register</a> — expert-reviewed standards separated from unreviewed model proposals.</li></ul>
+<h3>Mathematics used as decision support</h3><p><code>P = impact × exposure × exploitability</code> is an ordinal triage index, not a probability. A graph min-cut identifies the lowest modeled hardening-cost boundary separating an entry point from a critical asset. A robust max-min control planner selects authorized controls under a budget and scenario uncertainty.</p>
+<p><strong>Evidence status:</strong> NIST, CISA, FIRST, MITRE and published quantum-computing results provide reviewed foundations. The project's scoring weights, graph costs and scenario-coverage units are new hypotheses, tested only on synthetic examples and not independently reviewed by security experts.</p></section>
 <section id="directory"><h2>Project directory</h2><div id="controls" hidden><label>Find a project <input type="search" id="search" placeholder="Name, tool or use case"></label><label>Area <select id="area"><option>All areas</option>{''.join(f'<option>{g}</option>' for g in GROUPS)}</select></label><output id="count" aria-live="polite"></output></div>{directory}</section>''',True)

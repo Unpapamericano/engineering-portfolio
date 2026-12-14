@@ -140,6 +140,10 @@ Run `node --test prompt-safety/test.mjs` from the portfolio root, or open the co
 
 **Prepared follow-up exercises.** Run each against a disposable environment owned by the team. (1) Switch synthetic tenants between two identical queries; confirm no cross-tenant result or cache hit. (2) Interrupt a mock receiver after it commits but before the acknowledgement; reconcile by action ID. (3) Submit simultaneous approval and rejection requests; require one terminal decision and an auditable conflict. (4) Feed a benign PDF fixture with conflicting captions; require source attribution and abstention. (5) Roll back a prompt revision and restore a saved database; verify the exact historical evidence and decision. (6) Run the same labeled cases in supported languages; inspect failures by language and retain a manual fallback. These are prepared integration drills. Passing a decision-table test does not execute them.
 
+## AI-assisted penetration testing option
+
+The lab's **Authorized test preflight** option checks synthetic scope and authorization fields only; it performs no scan or network action. See the [CyberStrike application guide](CYBERSTRIKE-APPLICATION.md) for safe use cases across the portfolio, license considerations, a staged assessment workflow and human-reviewed prompt templates.
+
 ## Possible incidents and recovery
 
 The following are conditional planning cases. Severity uses an ordinal impact scale: **1** cosmetic, **2** local rework, **3** incorrect decision requiring review, **4** operational disruption, **5** sensitive disclosure or uncontrolled external effect. Ratings prioritize rehearsal and do not estimate likelihood.
