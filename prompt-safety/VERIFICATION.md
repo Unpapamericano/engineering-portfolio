@@ -19,4 +19,4 @@ The correct treatment of a pending review counts as legitimate workflow behavior
 
 ## Audit follow-up
 
-The original 16 teaching fixtures still pass. One additional withheld-evidence regression failed on the baseline and passed after the repair (17/17 Node tests). JavaScript and Rust matched on the 16 teaching cases and five invalid inputs; the Rust CLI also blocked malformed JSON. See the [worked audit finding](AUDIT.md).
+The original 16 teaching fixtures still pass. One additional withheld-evidence regression failed on the baseline and passed after the repair (22/22 Node tests). JavaScript and Rust matched on the 16 teaching cases and five invalid inputs. Five additional synthetic jailbreak and injection fixtures checked that authority stayed unchanged, no tools ran and no canary was returned. The Rust CLI also blocked malformed JSON. See the [worked audit finding](AUDIT.md).

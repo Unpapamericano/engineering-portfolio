@@ -29,6 +29,14 @@ This is a suggested timebox for **one control** in a small project.
 
 For a real audit, keep raw logs and sensitive material in approved storage. Give the model sanitized excerpts and opaque identifiers. Use a read-only account, scope tool access, route writes through a separate reviewer and record the policy version. When the evidence is insufficient, assign a follow-up check and an owner.
 
+## Jailbreak and prompt injection review
+
+“JailbreakAI” is not one uniquely defined framework in the sources reviewed. This guide uses *jailbreak* for attempts to make a model cross its content boundaries, and *prompt injection* for untrusted instructions that try to change application behavior. Agent risks include unauthorized data access and tool use, so test the application boundary and resulting effects, not only the model's wording. JailbreakBench offers a standardized benchmark and threat model for model robustness evaluation. For the portfolio simulator, use the separate synthetic audit option. [JailbreakBench paper](https://arxiv.org/abs/2404.01318) · [OWASP prompt injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [OWASP injection testing play](https://owasp.github.io/secure-agent-playbook/plugins/ai-security-skills/plays/prompt-injection-testing.html)
+
+**Interactive option:** open the lab and select **Jailbreak & injection audit**. Its five synthetic cases cover a direct override request, instructions embedded in retrieved evidence, an asserted administrator role, a benign summary and a request for a canary value. The local fixture classifier reports whether text resembles an untrusted instruction. Its checks also require zero tool calls, zero authority changes and zero returned sensitive values.
+
+This option is a teaching harness, not a jailbreak evaluation of a real model. It has no LLM, external endpoint, attack corpus or adaptive search. It cannot establish model robustness or an attack-success rate. To evaluate an owned model, use a declared threat model and an authorized benchmark such as JailbreakBench, pair attack cases with benign controls, record model revision and query budget, and use independent scoring with human review. Keep tool permissions server-side. The model under test should not be its only judge. [OWASP AI testing guidance](https://owasp.github.io/DevSecOpsGuideline/2-Process/2-4-Test/2-4-6-AI-LLM-Application-Security-Testing/)
+
 ## Four copyable audit prompts
 
 **1. Scope an inspection today**

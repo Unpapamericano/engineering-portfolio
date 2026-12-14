@@ -2,7 +2,7 @@
 
 **Audience:** project owners, reviewers and engineers maintaining the project atlas, the research assistant and synthetic business workflows. **Scope:** drafting, retrieval and simulated actions. **Evidence review:** 14 December 2026.
 
-For a repeatable assessment, start with the [inspection and protection audit guide](AUDIT.md). It includes tool-based checks, audit prompts and a finding traced from failure to closure.
+For a repeatable assessment, start with the [inspection and protection audit guide](AUDIT.md), including the new jailbreak and prompt injection option. It includes tool-based checks, audit prompts and a finding traced from failure to closure.
 
 ## Start with one decision
 

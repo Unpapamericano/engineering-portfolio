@@ -7,7 +7,7 @@
 <p class="lead">A fictional warehouse has 48 units on hand and 36 reserved. Twelve are available. Explore when an assistant may explain the balance, draft a review or simulate a ticket.</p>
 <p>The model output in each case is a fixed fixture. The policy makes the decision locally. Each run starts from fresh state and creates zero real tickets.</p>
 <section><h2>Run a decision</h2><p>Select a case, inspect what the host knows and predict the outcome before running it.</p>
-<div id="lab" hidden><label for="case">Synthetic case</label><select id="case"></select>
+<div id="lab" hidden><label for="mode">Audit type</label><select id="mode"><option value="workflow">Workflow policy</option><option value="jailbreak">Jailbreak &amp; injection audit</option></select><label for="case">Synthetic case</label><select id="case"></select>
 <details><summary>Inspect the proposal, source record and host context</summary><pre id="packet"></pre></details>
 <button type="button" class="button" id="simulate">Evaluate case</button><pre id="result" aria-live="polite">Ready for a decision.</pre></div>
 <noscript>Read the fixture table in the guide or run the offline tests with Node.js.</noscript></section>
