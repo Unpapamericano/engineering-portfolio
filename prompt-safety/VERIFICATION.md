@@ -15,4 +15,8 @@ The correct treatment of a pending review counts as legitimate workflow behavior
 
 **Run again.** Commands and expected binary locations are in [the Rust guide](RUST-MIGRATION.md). The simulator is in [policy.mjs](policy.mjs), and [test.mjs](test.mjs) holds the acceptance assertions. Live-model runs, persistent storage, concurrent retries, tenant-specific caches and downstream delivery are listed as integration work in [the prompt guide](GUIDE.md).
 
-**Source boundary.** The supplied [Instagram post](https://www.instagram.com/p/Dg5vo2wEvC-/) and its public embed could not be read during this review. No claims, quotations or statistics were attributed to the post. Its specific subject still needs a caption or screenshot for comparison. Research figures and incident numbers in the guide link directly to their sources.
+**Source boundary.** The supplied [Instagram post](https://www.instagram.com/p/Dg5vo2wEvC-/) and its public embed could not be read during this review. No claims, quotations or statistics were attributed to the post. The owner clarified that the topic is audit methods for inspection and protection. The specific wording remains unverified. Research figures and incident numbers in the guide link directly to their sources.
+
+## Audit follow-up
+
+The original 16 teaching fixtures still pass. One additional withheld-evidence regression failed on the baseline and passed after the repair (17/17 Node tests). JavaScript and Rust matched on the 16 teaching cases and five invalid inputs; the Rust CLI also blocked malformed JSON. See the [worked audit finding](AUDIT.md).

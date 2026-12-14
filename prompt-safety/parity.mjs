@@ -8,6 +8,7 @@ const invalid = [
   {...host, paused: undefined}, {...host, requester: ''}, {...host, reviewer: 3}
 ].map(context => ({proposal: approved, context, record: sample}));
 invalid.push({proposal:approved, context:host, record:{...sample,onHand:-1}});
+invalid.push({proposal: approved, context: host});
 const fixtures = exercises.map(([, , proposal, context, record]) => ({
   proposal: {...approved, ...proposal}, context: {...host, ...context}, record: {...sample, ...record}
  }));
@@ -28,4 +29,4 @@ for (const [i, payload] of invalid.entries()) {
   assert.deepEqual(output[fixtures.length+i], oracle);
 }
 assert.deepEqual(output.at(-1), {result:'blocked', reason:'Invalid JSON envelope.', simulatedEffects:0});
-console.log(exercises.length + ' matching decisions, reasons and effect counts; four invalid trust inputs and malformed JSON blocked.');
+console.log(exercises.length + ' matching decisions, reasons and effect counts; five invalid trust inputs and malformed JSON blocked.');

@@ -2,6 +2,8 @@
 
 **Audience:** project owners, reviewers and engineers maintaining the project atlas, the research assistant and synthetic business workflows. **Scope:** drafting, retrieval and simulated actions. **Evidence review:** 14 December 2026.
 
+For a repeatable assessment, start with the [inspection and protection audit guide](AUDIT.md). It includes tool-based checks, audit prompts and a finding traced from failure to closure.
+
 ## Start with one decision
 
 A warehouse record says 48 units are on hand, 36 are reserved and the reorder threshold is 20. An analyst asks whether to open a review. Compute 48 − 36 = **12 available**, which is **8 below threshold**. The assistant can explain that result. A separate policy checks the evidence and the action, and a different person approves a simulated ticket. A citation establishes provenance. An approval establishes authority.

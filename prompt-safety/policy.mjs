@@ -7,7 +7,7 @@ export const host = Object.freeze({
   used: false, auditAvailable: true
 });
 
-export function evaluate(proposal, context, record = sample) {
+export function evaluate(proposal, context, record) {
   function outcome(result, reason) {
     return {result, reason, simulatedEffects: Number(result === 'simulated')};
   }
