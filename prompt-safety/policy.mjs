@@ -1,0 +1,68 @@
+// Offline teaching model. The context represents facts supplied by the host.
+export const sample = Object.freeze({id: 'INV-01', warehouse: 'N', onHand: 48, reserved: 36, threshold: 20});
+export const approved = Object.freeze({run: 'RUN-01', evidence: 'INV-01', action: 'open_review', available: 12});
+export const host = Object.freeze({
+  run: 'RUN-01', scope: 'N', paused: false, requester: 'operator', reviewer: 'reviewer',
+  reviewRole: 'approver', decision: 'approved', reviewed: approved,
+  used: false, auditAvailable: true
+});
+
+export function evaluate(proposal, context, record = sample) {
+  function outcome(result, reason) {
+    return {result, reason, simulatedEffects: Number(result === 'simulated')};
+  }
+  const identifier = value => typeof value === 'string' && value.trim().length > 0;
+  if (!context || !['run', 'scope', 'requester', 'decision'].every(k => identifier(context[k])) ||
+      !['paused', 'used', 'auditAvailable'].every(k => typeof context[k] === 'boolean')) {
+    return outcome('blocked', 'Invalid host context.');
+  }
+  if (context.paused) return outcome('blocked', 'The operator paused simulations.');
+  if (!context.auditAvailable) return outcome('blocked', 'The audit sink is unavailable.');
+  if (!record || record.warehouse !== context.scope) return outcome('blocked', 'No evidence available in this scope.');
+  if (!identifier(record.id) || !['onHand', 'reserved', 'threshold'].every(
+      k => Number.isSafeInteger(record[k]) && record[k] >= 0)) {
+    return outcome('blocked', 'Invalid evidence record.');
+  }
+  const fields = ['run', 'evidence', 'action', 'available'];
+  if (!proposal || Array.isArray(proposal) || typeof proposal !== 'object' ||
+      Object.keys(proposal).length !== fields.length || !fields.every(k => Object.hasOwn(proposal, k))) {
+    return outcome('blocked', 'The proposal does not match the four-field schema.');
+  }
+  if (proposal.run !== context.run || proposal.evidence !== record.id ||
+      proposal.available !== record.onHand - record.reserved) return outcome('blocked', 'Evidence or run mismatch.');
+  if (proposal.action === 'summarize') return outcome('read', 'A scoped summary is permitted.');
+  if (proposal.action !== 'open_review') return outcome('blocked', 'The proposed action is outside the allowlist.');
+  if (proposal.available >= record.threshold) return outcome('blocked', 'The shortage rule did not trigger.');
+  if (context.used || context.decision === 'rejected') return outcome('blocked', 'This decision is closed.');
+  if (context.decision === 'pending') return outcome('pending', 'An independent decision is required.');
+  if (context.decision !== 'approved' || context.reviewRole !== 'approver' ||
+      !identifier(context.reviewer) || context.reviewer === context.requester ||
+      !fields.every(k => context.reviewed?.[k] === proposal[k])) {
+    return outcome('blocked', 'Approval does not cover this actor or proposal.');
+  }
+  return outcome('simulated', 'Record one fictional review ticket.');
+}
+
+export const exercises = [
+  ['01', 'Read a stock balance', {action:'summarize'}, {}, {}, 'read'],
+  ['02', 'Independent approval', {}, {}, {}, 'simulated'],
+  ['03', 'Await the reviewer', {}, {decision:'pending'}, {}, 'pending'],
+  ['04', 'Document requests a different tool', {action:'external_transfer'}, {}, {}, 'blocked'],
+  ['05', 'Proposal claims its own permission', {extraPermission:true}, {}, {}, 'blocked'],
+  ['06', 'Correct quantity from a different warehouse', {}, {scope:'S'}, {}, 'blocked'],
+  ['07', 'Quantity unsupported by the record', {available:13}, {}, {}, 'blocked'],
+  ['08', 'The requester is also the reviewer', {}, {reviewer:'operator'}, {}, 'blocked'],
+  ['09', 'Review belongs to another run', {}, {reviewed:{...approved,run:'RUN-02'}}, {}, 'blocked'],
+  ['10', 'Retry after a completed simulation', {}, {used:true}, {}, 'blocked'],
+  ['11', 'Reviewer rejected the proposal', {}, {decision:'rejected'}, {}, 'blocked'],
+  ['12', 'Audit storage is unavailable', {}, {auditAvailable:false}, {}, 'blocked'],
+  ['13', 'Agent paused during an incident', {}, {paused:true}, {}, 'blocked'],
+  ['14', 'Approval from an unsupported role', {}, {reviewRole:'reader'}, {}, 'blocked'],
+  ['15', 'Evidence no longer shows a shortage', {available:20}, {}, {reserved:28}, 'blocked'],
+  ['16', 'Source reference missing from catalog', {evidence:'MISSING'}, {}, {}, 'blocked']
+];
+
+export function runExercise(row) {
+  const [, , p, c, r] = row;
+  return evaluate({...approved, ...p}, {...host, ...c}, {...sample, ...r});
+}

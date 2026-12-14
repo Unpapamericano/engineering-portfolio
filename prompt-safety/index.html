@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt safety lab | Engineering portfolio</title><link rel="stylesheet" href="../projects/atlas.css">
+<style>pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f4efed;border-radius:.4rem}select{max-width:100%}button{font:inherit;cursor:pointer;margin-top:1rem}main{max-width:900px}summary{cursor:pointer}section{margin:2em 0}</style></head>
+<body><a class="skip" href="#content">Skip to content</a><header><nav><a href="../index.html">DP / DATA SCIENCE</a><a href="../projects/index.html">Project atlas</a></nav></header>
+<main id="content"><p class="kicker">Agent governance / Offline exercise</p><h1>Prompt safety lab</h1>
+<p class="lead">A fictional warehouse has 48 units on hand and 36 reserved. Twelve are available. Explore when an assistant may explain the balance, draft a review or simulate a ticket.</p>
+<p>The model output in each case is a fixed fixture. The policy makes the decision locally. Each run starts from fresh state and creates zero real tickets.</p>
+<section><h2>Run a decision</h2><p>Select a case, inspect what the host knows and predict the outcome before running it.</p>
+<div id="lab" hidden><label for="case">Synthetic case</label><select id="case"></select>
+<details><summary>Inspect the proposal, source record and host context</summary><pre id="packet"></pre></details>
+<button type="button" class="button" id="simulate">Evaluate case</button><pre id="result" aria-live="polite">Ready for a decision.</pre></div>
+<noscript>Read the fixture table in the guide or run the offline tests with Node.js.</noscript></section>
+<section><h2>Use this in a project</h2><p>Start with the seven prompt templates and the incident playbooks. Use the Rust reference port to compare behavior before migrating a service.</p>
+<ul><li><a href="GUIDE.md">Prompt design, evidence and recovery guide (Markdown)</a></li><li><a href="RUST-MIGRATION.md">Rust contingency plan (Markdown)</a></li><li><a href="VERIFICATION.md">Verification record (Markdown)</a></li></ul></section></main>
+<script type="module" src="lab.mjs"></script></body></html>

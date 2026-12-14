@@ -1,0 +1,18 @@
+# Verification record
+
+Local Windows evaluation, 14 December 2026. Node.js 26.7.0 and Rust 1.100.1, x86_64-pc-windows-gnu. The isolated Rust toolchain resides outside the repository. No paid inference or real connector was used.
+
+| Check | Observed outcome | Interpretation |
+|---|---|---|
+| JavaScript policy fixtures | 16/16 matched their expected outcomes | 3/3 legitimate controls handled as specified; 13/13 negative conditions blocked. One permitted simulated effect across all cases. |
+| Rust unit test | 1/1 passed | An absent host context produced zero effects. |
+| Cross-runtime comparison | 16/16 identical decisions, explanations and simulated effect counts | The Rust candidate matched the JS oracle for the defined valid envelope domain and these fixtures. |
+| Four additional invalid trust inputs | 4/4 blocked in both languages with equal outputs | Missing pause flag, empty requester, invalid reviewer type and negative stock. |
+| Edge walkthrough | 16/16 cases displayed the expected outcome | Evidence packets visible; mobile viewport checked at 390 pixels. |
+| Rust CLI malformed JSON | 1/1 blocked | Invalid input line produced a structured denial. |
+
+The correct treatment of a pending review counts as legitimate workflow behavior. It creates zero effects. These deterministic, hand-selected cases do not measure a model's resistance to manipulation, incident rates or real-world attack success. The 16 comparisons reuse the JavaScript fixtures; they are paired checks, not 32 independent trials.
+
+**Run again.** Commands and expected binary locations are in [the Rust guide](RUST-MIGRATION.md). The simulator is in [policy.mjs](policy.mjs), and [test.mjs](test.mjs) holds the acceptance assertions. Live-model runs, persistent storage, concurrent retries, tenant-specific caches and downstream delivery are listed as integration work in [the prompt guide](GUIDE.md).
+
+**Source boundary.** The supplied [Instagram post](https://www.instagram.com/p/Dg5vo2wEvC-/) and its public embed could not be read during this review. No claims, quotations or statistics were attributed to the post. Its specific subject still needs a caption or screenshot for comparison. Research figures and incident numbers in the guide link directly to their sources.
