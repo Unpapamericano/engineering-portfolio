@@ -1,0 +1,25 @@
+autonomous-scientific-agent	Tests_chatbot	Text chunks are a retrieval input. The research architecture puts retrieval inside a wider evidence-review process.
+autonomous-scientific-agent	document-qa	Both explore answering questions from source material. One exposes a document UI and the other describes a multi-stage research workflow.
+Tests_chatbot	data-bank-rag	The text preparation prototype demonstrates one concrete step required by the proposed retrieval project.
+autonomous-scientific-agent	ms-research-api	The proposed API and the research agent share a research-service use case.
+autonomus_car_germany	chicago-crime-analysis	Both concern empirical investigation. The Chicago notebook illustrates the sort of inspectable experiment missing from the driving outline.
+autonomous-scientific-agent	polars-expert-agent	Both use Polars to make analytical transformations inspectable.
+dynamic-pricing-app	dynamic-pricing-api	The Flask project implements a reproducible pricing request that the outline only names.
+dynamic-pricing-app	App_product_Track_prognose	Both turn product-related inputs into outputs a user can inspect, through an HTTP endpoint or a desktop interface.
+polars-expert-agent	chicago-crime-analysis	Both expose transformations from rows to summaries, through an analytical API or notebook cells.
+chicago-crime-analysis	Peer-graded--assignment	Both present data analysis in a sequence a reader can review from input to interpretation.
+App_product_Track_prognose	AI-Portfolio	Both put tabular data behind a visual interface, with Kivy for desktop and Streamlit for the web.
+job-intelligence-platform	deno-todo-api	Both track units of work. The intake API isolates request validation, while the platform follows opportunities through multiple stages.
+php_symfony_Inventory_Managment_System_Doncho_Panayotov	deno-todo-api	A stock discrepancy is a useful synthetic task for exercising the intake API. The repositories can be demonstrated independently.
+job-intelligence-platform	fastapi-mysql	Both illustrate an HTTP boundary backed by persistent records, in different application domains.
+fastapi-mysql	FASTAPI	Both expose database operations through Python HTTP handlers.
+php_symfony_Inventory_Managment_System_Doncho_Panayotov	php_symfony_first_project	The inventory entities provide a domain example for the structure of a Symfony application.
+php_symfony_first_project	symfony_donchoapp	Both organize PHP applications through Symfony configuration, migrations and templates.
+nextjs_beautycare	engineering-portfolio	Both publish browser-readable pages and expose metadata to readers and crawlers.
+engineering-portfolio	Unpapamericano	The GitHub profile links readers to the engineering site and its case studies.
+engineering-portfolio	Portfolio	Both present an engineering portfolio using different rendering approaches.
+nextjs_beautycare	FreecodeCampProjects	The form and landing-page exercises introduce interface patterns also visible in the Next.js project.
+FreecodeCampProjects	CS-50-Projects	Both collections isolate programming problems so the implementation can be examined on its own.
+FreecodeCampProjects	Python_Projects	The collections share Python exercises such as arithmetic formatting and budget tracking.
+Portfolio	skills-copilot-codespaces-vscode	Both are learning templates that provide a starting point for development.
+Python_Projects	job-intelligence-platform	A calendar utility and a job-tracking platform both organize time-bound work at different scales.

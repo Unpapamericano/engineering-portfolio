@@ -1,0 +1,49 @@
+const entries = [...document.querySelectorAll('[data-entry]')];
+const nodes = [...document.querySelectorAll('.neuron')];
+const fibers = [...document.querySelectorAll('.fiber')];
+const byKey = new Map(entries.map(entry => [entry.dataset.entry, entry]));
+const get = id => document.getElementById(id);
+
+function selectProject(key) {
+  const entry = byKey.get(key);
+  const related = [];
+  for (const fiber of fibers) {
+    const {a,b} = fiber.dataset;
+    const active = a === key || b === key;
+    fiber.classList.toggle('on', active);
+    if (active) related.push(byKey.get(a === key ? b : a).querySelector('strong').textContent);
+  }
+  for (const node of nodes) node.classList.toggle('active', node.dataset.key === key);
+  get('tag').textContent = entry.dataset.group + ' / ' + entry.dataset.status;
+  get('selected').textContent = entry.querySelector('strong').textContent;
+  get('purpose').textContent = entry.querySelector('p').textContent;
+  get('open').href = entry.querySelector('a').href;
+  get('connections').textContent = 'Connected to ' + related.join(' · ');
+}
+
+for (const node of nodes) {
+  node.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    selectProject(node.dataset.key);
+  });
+}
+selectProject(nodes[0].dataset.key);
+function filterDirectory() {
+  const term = get('search').value.trim().toLowerCase();
+  const area = get('area').value;
+  let visible = 0;
+  for (const entry of entries) {
+    entry.hidden = !(area === 'All areas' || area === entry.dataset.group) ||
+      !(entry.textContent + ' ' + entry.dataset.entry).toLowerCase().includes(term);
+    if (!entry.hidden) visible++;
+  }
+  for (const family of document.querySelectorAll('.family')) {
+    family.hidden = !family.querySelector('li:not([hidden])');
+  }
+  get('count').textContent = visible ? visible + ' projects shown' : 'No matches. Try another name or area.';
+}
+get('controls').hidden = false;
+get('search').addEventListener('input', filterDirectory);
+get('area').addEventListener('change', filterDirectory);
+filterDirectory();

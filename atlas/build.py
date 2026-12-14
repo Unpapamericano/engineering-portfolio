@@ -1,0 +1,99 @@
+"""Build the static project atlas from tab-separated editorial records."""
+import csv
+from collections import defaultdict
+from html import escape as h
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "projects"
+OUT.mkdir(exist_ok=True)
+SITE = "https://unpapamericano.github.io/engineering-portfolio/"
+GROUPS = {"Research": "#843f73", "Analytics": "#a94c29", "Systems": "#21588a", "Interfaces": "#16675d"}
+POSITIONS = {
+    "Research": [(279,64),(211,81),(155,122),(303,128),(220,148),(119,186)],
+    "Analytics": [(165,226),(262,204),(293,268),(206,291),(258,343),(166,321),(296,390)],
+    "Systems": [(356,66),(420,82),(482,124),(347,138),(416,153),(519,187),(471,221)],
+    "Interfaces": [(359,212),(405,255),(497,268),(344,299),(445,321),(382,356),(341,389),(403,401)],
+}
+def rows(name):
+    with (ROOT / "atlas" / name).open(encoding="utf-8") as file:
+        return list(csv.reader(file, delimiter="\t"))
+
+items = {}
+for group, key, title, status, source, purpose, value in rows("projects.tsv"):
+    assert key not in items
+    x, y = POSITIONS[group][sum(p["group"] == group for p in items.values())]
+    items[key] = dict(group=group, title=title, status=status, source=source, purpose=purpose,
+                      value=value, x=x, y=y, number=f"{len(items)+1:02}")
+edges = rows("connections.tsv")
+neighbors = defaultdict(list)
+for a, b, reason in edges:
+    assert a in items and b in items and a != b
+    neighbors[a].append((b, reason))
+    neighbors[b].append((a, reason))
+assert set(neighbors) == set(items)
+
+def link(key):
+    return key.lower() + ".html"
+
+def page(filename, title, summary, body, js=False):
+    script = '<script src="atlas.js" defer></script>' if js else ''
+    (OUT / filename).write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{h(title)} | Doncho Panayotov</title><meta name="description" content="{h(summary)}">
+<link rel="canonical" href="{SITE}projects/{filename}"><link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="atlas.css">{script}</head><body>
+<a class="skip" href="#content">Skip to content</a><header><nav><a href="../index.html">DP / DATA SCIENCE</a><a href="index.html">Project atlas</a><a href="../index.html#about">About</a></nav></header>
+<main id="content">{body}</main><footer>Doncho Panayotov · Engineering portfolio</footer></body></html>''', encoding="utf-8")
+
+def source_url(key, p):
+    if p["source"].startswith("#"):
+        return "../index.html" + p["source"]
+    return f"https://github.com/Unpapamericano/{key}/blob/HEAD/{quote(p['source'])}"
+
+for key, p in items.items():
+    group, title = p["group"], h(p["title"])
+    evidence = source_url(key, p)
+    source_label = 'View public case study' if p["source"].startswith("#") else "Inspect " + h(p["source"])
+    repo = '' if p["source"].startswith("#") else f'<a href="https://github.com/Unpapamericano/{key}">Repository ↗</a>'
+    related = ''.join(f'<li><a href="{link(k)}">{h(items[k]["title"])}</a><p>{h(why)}</p></li>' for k, why in neighbors[key])
+    page(link(key), p["title"], p["purpose"], f'''<a href="index.html#directory">← All projects</a>
+<div class="detail" style="--tone:{GROUPS[group]}"><p class="kicker">{group} / {h(p["status"])}</p>
+<h1>{title}</h1><p class="lead">{h(p["purpose"])}</p>
+<section><h2>Practical use</h2><p>{h(p["value"])}</p><div class="actions"><a href="{evidence}">{source_label} ↗</a>{repo}</div></section>
+<section><h2>Connected projects</h2><ul class="related">{related}</ul></section></div>''')
+
+# Superior view. Mirrored outlines and cortical folds establish the anatomical silhouette.
+outline = "M 311 45 C 289 20 254 26 236 39 C 195 36 162 62 151 82 C 113 88 90 121 91 149 C 64 169 62 210 77 236 C 64 269 86 301 104 311 C 107 342 133 361 157 365 C 172 394 201 408 231 403 C 258 434 298 430 309 409 C 322 379 309 348 316 311 C 321 278 311 242 317 209 C 321 179 310 150 315 122 C 319 91 322 65 311 45 Z"
+folds = ["M 236 40 Q 211 54 220 70 T 191 106 Q 168 115 178 140","M 151 83 Q 155 108 129 116 T 109 155","M 91 150 Q 104 174 142 154 T 188 167 Q 203 186 230 175","M 77 234 Q 107 220 112 239 T 153 261 Q 176 252 182 276","M 107 311 Q 133 293 142 314 T 178 337","M 158 365 Q 183 352 199 375 T 236 381","M 308 87 Q 282 74 266 100 T 241 123","M 313 171 Q 289 155 278 174 T 250 189","M 315 239 Q 284 219 263 247 T 223 258","M 313 317 Q 284 301 268 322 T 235 326","M 308 385 Q 287 369 272 390"]
+hemi = f'<path class="cortex" d="{outline}"/>' + ''.join(f'<path class="fold" d="{d}"/>' for d in folds)
+lines = ''
+for a,b,_ in edges:
+    u,v = items[a],items[b]
+    x,y,X,Y = u["x"],u["y"],v["x"],v["y"]
+    lines += f'<path class="fiber" data-a="{a}" data-b="{b}" d="M{x} {y} Q{(x+X)/2+12} {(y+Y)/2-15} {X} {Y}"/>'
+nodes = ''
+for k,p in items.items():
+    nodes += f'''<a class="neuron" data-key="{k}" href="{link(k)}" aria-label="{h(p["title"])}" style="--tone:{GROUPS[p["group"]]}">
+<title>{h(p["title"])}</title><g transform="translate({p["x"]} {p["y"]})"><circle r="19" fill="transparent"/>
+<path class="dendrite" d="M-5 -3l-10 -6 -3 -5m4 6 -7 0 M4 -4l7 -8 6 -1m-6 2 0 -7 M6 2l9 5 5 -2m-6 2 4 5 M-3 5l-5 9 -5 3"/>
+<circle class="soma" r="10"/><text y="3.3" text-anchor="middle">{p["number"]}</text></g></a>'''
+diagram = f'<svg viewBox="50 12 540 430" aria-label="Brain diagram with one selectable neuron per project"><g>{hemi}</g><g transform="translate(640 0) scale(-1 1)">{hemi}</g>{lines}{nodes}</svg>'
+directory = ''
+for group,tone in GROUPS.items():
+    cards = ''
+    for key,p in items.items():
+        if p["group"] != group:
+            continue
+        cards += f'''<li data-entry="{key}" data-group="{group}" data-status="{h(p["status"])}"><a href="{link(key)}"><span class="num">{p["number"]}</span> <strong>{h(p["title"])}</strong><span aria-hidden="true">↗</span></a><small>{h(p["status"])}</small><p>{h(p["purpose"])}</p></li>'''
+    directory += f'<section class="family" style="--tone:{tone}"><h3>{group}</h3><ul>{cards}</ul></section>'
+legend = ''.join(f'<span style="--tone:{tone}">{g}</span>' for g,tone in GROUPS.items())
+first=next(iter(items))
+p=items[first]
+page("index.html","Project atlas","Explore Doncho Panayotov’s projects by engineering function, practical use and shared techniques.", f'''
+<p class="kicker">Engineering portfolio / Project atlas</p><h1>A network of projects</h1>
+<p class="lead">Explore how research, analytics, systems and interfaces connect across my work. Select a neuron to see its project and connections, then open the project for evidence. Lines mark shared techniques or use cases.</p>
+<div class="plate"><div class="drawing"><div class="legend">{legend}</div>{diagram}</div>
+<aside aria-live="polite"><p class="kicker" id="tag">{p["group"]} / {p["status"]}</p><h2 id="selected">{p["title"]}</h2><p id="purpose">{p["purpose"]}</p><a id="open" class="button" href="{link(first)}">Explore project →</a><p id="connections"></p></aside></div>
+<section id="directory"><h2>Project directory</h2><div id="controls" hidden><label>Find a project <input type="search" id="search" placeholder="Name, tool or use case"></label><label>Area <select id="area"><option>All areas</option>{''.join(f'<option>{g}</option>' for g in GROUPS)}</select></label><output id="count" aria-live="polite"></output></div>{directory}</section>''',True)

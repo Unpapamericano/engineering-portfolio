@@ -15,3 +15,9 @@ Explore two worked examples of applied data science: explainable job matching an
 ## Local preview
 
 Open index.html in a browser to preview the site locally. The HTML, stylesheet, and screenshots are served as static files. See the [design notes](DESIGN.md) and [license](LICENSE).
+
+## Project atlas
+
+[Explore the interactive project atlas](https://unpapamericano.github.io/engineering-portfolio/projects/). The brain diagram and searchable directory lead to individual project pages. Each connection describes a shared technique or use case. Public examples of private projects link to the published case studies.
+
+The editorial records live in `atlas/projects.tsv` and `atlas/connections.tsv`. To add a project, supply its record, a diagram position in its group and an explained connection. Run `python atlas/build.py` from the repository root and commit the regenerated HTML under `projects/`. The site runs as static files on GitHub Pages.
