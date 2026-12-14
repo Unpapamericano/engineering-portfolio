@@ -23,3 +23,7 @@ FreecodeCampProjects	CS-50-Projects	Both collections isolate programming problem
 FreecodeCampProjects	Python_Projects	The collections share Python exercises such as arithmetic formatting and budget tracking.
 Portfolio	skills-copilot-codespaces-vscode	Both are learning templates that provide a starting point for development.
 Python_Projects	job-intelligence-platform	A calendar utility and a job-tracking platform both organize time-bound work at different scales.
+defensive-security-agent	autonomous-scientific-agent	Both address trust boundaries around agent tools and untrusted retrieved evidence; the security agent offers review plans, not exploit tests.
+defensive-security-agent	job-intelligence-platform	Both handle external text and user records; the reusable checks emphasize source trust, authorization and data minimization.
+defensive-security-agent	polars-expert-agent	The data API can use bounded synthetic ingestion tests; the security library organizes evidence and recommends human-reviewed controls.
+defensive-security-agent	engineering-portfolio	The portfolio documents which safeguards are implemented, tested or still proposals so project claims remain evidence-linked.
