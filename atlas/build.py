@@ -44,7 +44,7 @@ def page(filename, title, summary, body, js=False):
 <title>{h(title)} | Doncho Panayotov</title><meta name="description" content="{h(summary)}">
 <link rel="canonical" href="{SITE}projects/{filename}"><link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="atlas.css">{script}</head><body>
-<a class="skip" href="#content">Skip to content</a><header><nav><a href="../index.html">DP / DATA SCIENCE</a><a href="index.html">Project atlas</a><a href="../index.html#about">About</a></nav></header>
+<a class="skip" href="#content">Skip to content</a><header><nav><a href="../index.html">DP / DATA SCIENCE</a><a href="index.html">Project atlas</a><a href="model-strategy.html">Model strategy</a><a href="../index.html#about">About</a></nav></header>
 <main id="content">{body}</main><footer>Doncho Panayotov · Engineering portfolio</footer></body></html>''', encoding="utf-8")
 
 def source_url(key, p):
@@ -72,10 +72,10 @@ outline = "M 311 45 C 289 20 254 26 236 39 C 195 36 162 62 151 82 C 113 88 90 12
 folds = ["M 236 40 Q 211 54 220 70 T 191 106 Q 168 115 178 140","M 151 83 Q 155 108 129 116 T 109 155","M 91 150 Q 104 174 142 154 T 188 167 Q 203 186 230 175","M 77 234 Q 107 220 112 239 T 153 261 Q 176 252 182 276","M 107 311 Q 133 293 142 314 T 178 337","M 158 365 Q 183 352 199 375 T 236 381","M 308 87 Q 282 74 266 100 T 241 123","M 313 171 Q 289 155 278 174 T 250 189","M 315 239 Q 284 219 263 247 T 223 258","M 313 317 Q 284 301 268 322 T 235 326","M 308 385 Q 287 369 272 390"]
 hemi = f'<path class="cortex" d="{outline}"/>' + ''.join(f'<path class="fold" d="{d}"/>' for d in folds)
 lines = ''
-for a,b,_ in edges:
+for a,b,reason in edges:
     u,v = items[a],items[b]
     x,y,X,Y = u["x"],u["y"],v["x"],v["y"]
-    lines += f'<path class="fiber" data-a="{a}" data-b="{b}" d="M{x} {y} Q{(x+X)/2+12} {(y+Y)/2-15} {X} {Y}"/>'
+    lines += f'<path class="fiber" data-a="{a}" data-b="{b}" data-reason="{h(reason)}" d="M{x} {y} Q{(x+X)/2+12} {(y+Y)/2-15} {X} {Y}"/>'
 nodes = ''
 for k,p in items.items():
     nodes += f'''<a class="neuron" data-key="{k}" href="{link(k)}" aria-label="{h(p["title"])}" style="--tone:{GROUPS[p["group"]]}">
@@ -94,15 +94,20 @@ for group,tone in GROUPS.items():
 legend = ''.join(f'<span style="--tone:{tone}">{g}</span>' for g,tone in GROUPS.items())
 first=next(iter(items))
 p=items[first]
+options = ''.join(f'<option value="{h(key)}">{h(item["title"])}</option>' for key, item in items.items())
+initial_connections = ''.join(
+    f'<li><a href="{link(key)}">{h(items[key]["title"])}</a><p>{h(reason)}</p></li>'
+    for key, reason in neighbors[first]
+)
 page("index.html","Project atlas","Explore Doncho Panayotov’s projects by engineering function, practical use and shared techniques.", f'''
-<p class="kicker">Engineering portfolio / Project atlas</p><h1>A network of projects</h1>
-<p class="lead">Explore how research, analytics, systems and interfaces connect across my work. Select a neuron to see its project and connections, then open the project for evidence. Lines mark shared techniques or use cases.</p>
-<div class="plate"><div class="drawing"><div class="legend">{legend}</div>{diagram}</div>
-<aside aria-live="polite"><p class="kicker" id="tag">{p["group"]} / {p["status"]}</p><h2 id="selected">{p["title"]}</h2><p id="purpose">{p["purpose"]}</p><a id="open" class="button" href="{link(first)}">Explore project →</a><p id="connections"></p></aside></div>
+<h1>How the projects connect</h1>
+<p class="lead">Each point represents one project. Select a point to see what the project does. Follow a line to discover which other project uses a similar method.</p>
+<p><a href="#directory">Browse the project directory ↓</a></p><div class="plate"><div class="drawing"><div class="legend">{legend}</div>{diagram}</div>
+<aside><label id="picker-label" hidden>Choose a project<select id="project-picker">{options}</select></label><p class="kicker" id="tag">{p["group"]} / {p["status"]}</p><h2 id="selected" aria-live="polite">{p["title"]}</h2><p id="purpose">{p["purpose"]}</p><a id="open" class="button" href="{link(first)}">Explore project →</a></aside><section class="map-caption"><h3>Why these projects connect</h3><ul class="related" id="connections">{initial_connections}</ul></section></div>
 <section class="security-overview" id="defensive-security"><p class="kicker">Shared capability / Security engineering</p><h2>Defensive security across the project network</h2>
-<p>One evidence-first security workflow connects the scientific agent, job platform, Polars API and the portfolio site. It helps each project turn sanitized audit evidence into ranked review work, identify trust-boundary bottlenecks, and prepare human-owned remediation. The prototype is read-only: it does not scan, exploit, patch or contain systems.</p>
+<p>A document, a job posting and an uploaded CSV all bring outside data into a project. The security prototype helps a reviewer decide where to check permissions and which safeguards to examine first.</p>
 <ul><li><a href="defensive-security-agent.html">Defensive Security Evidence Agent</a> — local library and deterministic review workflow.</li>
 <li><a href="../security-defense/RESEARCH.md">Research and source register</a> — expert-reviewed standards separated from unreviewed model proposals.</li></ul>
-<h3>Mathematics used as decision support</h3><p><code>P = impact × exposure × exploitability</code> is an ordinal triage index, not a probability. A graph min-cut identifies the lowest modeled hardening-cost boundary separating an entry point from a critical asset. A robust max-min control planner selects authorized controls under a budget and scenario uncertainty.</p>
-<p><strong>Evidence status:</strong> NIST, CISA, FIRST, MITRE and published quantum-computing results provide reviewed foundations. The project's scoring weights, graph costs and scenario-coverage units are new hypotheses, tested only on synthetic examples and not independently reviewed by security experts.</p></section>
+<details><summary>Inspect the mathematics and evidence</summary><p><code>P = impact × exposure × exploitability</code> is an ordinal triage index, not a probability. A graph min-cut identifies the lowest modeled hardening-cost boundary separating an entry point from a critical asset. A robust max-min control planner selects authorized controls under a budget and scenario uncertainty.</p>
+<p><strong>Evidence status:</strong> NIST, CISA, FIRST, MITRE and published quantum-computing results provide reviewed foundations. The project's scoring weights, graph costs and scenario-coverage units are new hypotheses, tested only on synthetic examples and not independently reviewed by security experts.</p></details></section>
 <section id="directory"><h2>Project directory</h2><div id="controls" hidden><label>Find a project <input type="search" id="search" placeholder="Name, tool or use case"></label><label>Area <select id="area"><option>All areas</option>{''.join(f'<option>{g}</option>' for g in GROUPS)}</select></label><output id="count" aria-live="polite"></output></div>{directory}</section>''',True)

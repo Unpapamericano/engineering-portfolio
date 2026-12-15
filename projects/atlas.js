@@ -11,14 +11,25 @@ function selectProject(key) {
     const {a,b} = fiber.dataset;
     const active = a === key || b === key;
     fiber.classList.toggle('on', active);
-    if (active) related.push(byKey.get(a === key ? b : a).querySelector('strong').textContent);
+    if (active) {
+      const neighbor = byKey.get(a === key ? b : a);
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = neighbor.querySelector('a').href;
+      link.textContent = neighbor.querySelector('strong').textContent;
+      const explanation = document.createElement('p');
+      explanation.textContent = fiber.dataset.reason;
+      item.append(link, explanation);
+      related.push(item);
+    }
   }
   for (const node of nodes) node.classList.toggle('active', node.dataset.key === key);
   get('tag').textContent = entry.dataset.group + ' / ' + entry.dataset.status;
   get('selected').textContent = entry.querySelector('strong').textContent;
   get('purpose').textContent = entry.querySelector('p').textContent;
   get('open').href = entry.querySelector('a').href;
-  get('connections').textContent = 'Connected to ' + related.join(' · ');
+  get('connections').replaceChildren(...related);
+  get('project-picker').value = key;
 }
 
 for (const node of nodes) {
@@ -28,6 +39,8 @@ for (const node of nodes) {
     selectProject(node.dataset.key);
   });
 }
+get('picker-label').hidden = false;
+get('project-picker').addEventListener('change', event => selectProject(event.target.value));
 selectProject(nodes[0].dataset.key);
 function filterDirectory() {
   const term = get('search').value.trim().toLowerCase();
