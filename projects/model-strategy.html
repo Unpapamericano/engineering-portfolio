@@ -13,8 +13,19 @@
 <h1>Choosing AI models for agent projects</h1>
 <p class="lead">A practical guide to where Google Gemma models and other model options can strengthen portfolio projects: give each model a bounded task, keep critical decisions deterministic, and compare candidates using the same evidence.</p>
 <p><strong>In brief:</strong> evaluate Gemma 4 for general local agent tasks, EmbeddingGemma 2 for semantic retrieval, CellGemma for cell perturbation research, MedGemma 2 for healthcare application prototyping, and TxGemma for therapeutic research. These models have different intended scopes; none is an automatic clinical decision-maker.</p>
-<h2>Model choices by project</h2>
-<table><thead><tr><th>Project area</th><th>Candidate</th><th>Useful role</th><th>Keep deterministic</th></tr></thead><tbody>
+<section aria-labelledby="existing-work">
+<h2 id="existing-work">What the projects already do</h2>
+<p>The following case studies describe the workflows behind the model evaluation proposals.</p>
+<ul>
+  <li><a href="job-intelligence-platform.html">Job Intelligence Platform</a> tracks opportunities and application stages. Its scoring rules explain a match, and a background worker processes jobs. <a href="../assets/job-intelligence/01-dashboard.png">View the application dashboard</a>.</li>
+  <li><a href="polars-expert-agent.html">Polars Expert Agent</a> filters and groups CSV records through an analytical API. Its case study follows six synthetic sales records from input rows to country totals.</li>
+  <li><a href="autonomous-scientific-agent.html">Scientific Research Agent</a> connects literature retrieval, evidence checks and local analysis. The <a href="https://github.com/Unpapamericano/autonomous-scientific-agent">public repository</a> documents the research workflow.</li>
+  <li><a href="defensive-security-agent.html">Defensive Security Evidence Agent</a> ranks sanitized findings and uses graph cuts to select trust boundaries for human review.</li>
+</ul>
+<p>Related retrieval work includes a <a href="document-qa.html">document question-answering template</a> and the <a href="data-bank-rag.html">Data Bank RAG project outline</a>.</p>
+</section>
+<h2>Models proposed for evaluation</h2>
+<table><thead><tr><th>Project area</th><th>Candidate</th><th>Useful role</th><th>Handled outside the model</th></tr></thead><tbody>
 <tr><td>Job Intelligence Platform</td><td>Gemma 4 E2B/E4B; optional hosted Gemini comparison</td><td>Extract job requirements and draft evidence-linked summaries</td><td>Scoring, eligibility rules and application state</td></tr>
 <tr><td>Polars Expert Agent</td><td>Gemma 4 E2B/E4B</td><td>Propose analysis plans and explain transformations</td><td>Schema checks, Polars execution and aggregates</td></tr>
 <tr><td>Scientific Agent, Document QA and RAG</td><td>Gemma 4; EmbeddingGemma 2</td><td>Local synthesis and multilingual semantic retrieval</td><td>Source provenance, citations and evaluation</td></tr>
