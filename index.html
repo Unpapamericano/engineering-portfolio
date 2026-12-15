@@ -62,13 +62,12 @@
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Data science · applied AI · engineering</p>
-        <h1 id="hero-title">Make complex systems <em>make sense.</em></h1>
-        <p class="hero-lede">I build data-driven applications and AI workflows with a focus on evidence, useful automation and software people can inspect.</p>
+        <h1 id="hero-title">Data tools and <em>AI agents.</em></h1>
+        <p class="hero-lede">I’m Doncho Panayotov. Explore how my projects track job applications, summarize sales records and trace research answers back to their sources.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="projects/index.html">Open the 29-project atlas <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="hero-note"><span class="note-index">01—04</span><span>Analytics, research, agentic systems and security—connected by practical questions.</span></div>
       </div>
       <div class="hero-art" role="group" aria-label="Project shortcuts: research, data systems, agent workflows and security">
         <svg class="network-lines" viewBox="0 0 520 430" aria-hidden="true">
@@ -79,10 +78,10 @@
           <path d="M95 326 C210 371 333 366 431 326"></path>
           <circle cx="263" cy="200" r="4"></circle>
         </svg>
-        <a class="map-node node-research" href="projects/autonomous-scientific-agent.html"><span>01</span><strong>Research</strong><small>Evidence → insight</small></a>
-        <a class="map-node node-data" href="projects/polars-expert-agent.html"><span>02</span><strong>Data systems</strong><small>Rows → decisions</small></a>
-        <a class="map-node node-agents" href="projects/job-intelligence-platform.html"><span>03</span><strong>Agent workflows</strong><small>Context → action</small></a>
-        <a class="map-node node-security" href="projects/defensive-security-agent.html"><span>04</span><strong>Security</strong><small>Evidence → safeguards</small></a>
+        <a class="map-node node-research" href="projects/autonomous-scientific-agent.html"><span>01</span><strong>Research</strong><small>Trace a source</small></a>
+        <a class="map-node node-data" href="projects/polars-expert-agent.html"><span>02</span><strong>Data systems</strong><small>Summarize sales</small></a>
+        <a class="map-node node-agents" href="projects/job-intelligence-platform.html"><span>03</span><strong>Agent workflows</strong><small>Track applications</small></a>
+        <a class="map-node node-security" href="projects/defensive-security-agent.html"><span>04</span><strong>Security</strong><small>Review findings</small></a>
         <div class="map-center"><span class="center-ring" aria-hidden="true"></span><span>One connected<br>body of work</span></div>
         <p class="art-caption">Select a field to start exploring <span aria-hidden="true">↗</span></p>
       </div>
@@ -103,8 +102,8 @@
 
     <section class="work-section shell" id="work" aria-labelledby="work-title">
       <div class="section-heading section-heading-work">
-        <div><p class="eyebrow">Selected work / 2026</p><h2 id="work-title">A few paths through the portfolio.</h2></div>
-        <p>Each project shows a different part of the same practice: make the input visible, explain the decision and leave a way to verify it.</p>
+        <div><p class="eyebrow">Selected work / 2026</p><h2 id="work-title">Four projects to explore</h2></div>
+        <p>Open a case study to see its inputs, its outputs and the other projects that use the same technique.</p>
       </div>
       <div class="work-toolbar">
         <div class="filter-group" role="group" aria-label="Filter selected projects">
@@ -116,21 +115,21 @@
         <span class="result-count" id="work-count" aria-live="polite">4 projects</span>
       </div>
       <div class="work-grid" id="work-grid">
-        <article class="work-card card-job" data-project-card data-category="data">
+        <article id="job-case" class="work-card card-job" data-project-card data-category="data">
           <div class="card-topline"><span>01 / Applied analytics</span><span class="card-symbol" aria-hidden="true">↗</span></div>
           <div class="card-visual visual-job" aria-hidden="true"><div class="visual-window"><i></i><i></i><i></i><span>JOB SIGNALS</span><b>Match evidence<br>to opportunity</b><small>Role · skills · source</small></div></div>
           <h3>Job Intelligence Platform</h3>
-          <p>Organizes opportunities and application stages with explainable matching, a persistent worker and optional local model support.</p>
+          <p>Tracks job opportunities from assessment to application. A score explains why an opportunity matches, and a background worker processes updates.</p>
           <div class="card-meta"><span>Python · FastAPI · TypeScript</span><span>Private source</span></div>
           <a class="card-link" href="projects/job-intelligence-platform.html">Read the case study <span aria-hidden="true">→</span></a>
           <a class="card-link" href="assets/job-intelligence/01-dashboard.png">View the real dashboard screenshot <span aria-hidden="true">↗</span></a>
         </article>
 
-        <article class="work-card card-polars" data-project-card data-category="data">
+        <article id="polars-case" class="work-card card-polars" data-project-card data-category="data">
           <div class="card-topline"><span>02 / Data engineering</span><span class="card-symbol" aria-hidden="true">↗</span></div>
           <div class="card-visual visual-data" aria-hidden="true"><div class="data-bars"><i></i><i></i><i></i><i></i><i></i></div><div class="data-label"><small>SYNTHETIC CSV</small><strong>Filter → group → summarize</strong><span>Polars / FastAPI / Docker</span></div></div>
           <h3>Polars Expert Agent</h3>
-          <p>A containerized analytical API prototype for CSV ingestion, filtering, aggregation and descriptive statistics.</p>
+          <p>Upload a CSV file, filter the rows and group sales by country. The API returns totals and summary statistics.</p>
           <div class="card-meta"><span>Python · Polars · Docker</span><span>Private source</span></div>
           <a class="card-link" href="projects/polars-expert-agent.html">Inspect the workflow <span aria-hidden="true">→</span></a>
         </article>
@@ -148,7 +147,7 @@
           <div class="card-topline"><span>04 / Defensive security</span><span class="card-symbol" aria-hidden="true">↗</span></div>
           <div class="card-visual visual-defense" aria-hidden="true"><div class="defense-node">EVIDENCE</div><div class="defense-link"></div><div class="defense-node node-action">REVIEW</div><div class="defense-caption">Human-owned decisions<br>· zero automated effects</div></div>
           <h3>Defensive Security Evidence Agent</h3>
-          <p>Uses graph cuts and constrained optimization to organize sanitized findings and propose human-reviewed controls.</p>
+          <p>Ranks security findings and suggests which safeguards a reviewer could apply within a fixed budget.</p>
           <div class="card-meta"><span>JavaScript · graph theory</span><span>Local prototype</span></div>
           <a class="card-link" href="projects/defensive-security-agent.html">Explore the security model <span aria-hidden="true">→</span></a>
         </article>
@@ -158,7 +157,7 @@
 
     <section class="security-section" id="security" aria-labelledby="security-title">
       <div class="shell security-layout">
-        <div><p class="eyebrow">A shared engineering concern</p><h2 id="security-title">Useful systems should be <em>understandable and bounded.</em></h2><p>The security work connects agentic AI, external data and service boundaries. The prototype only reviews sanitized evidence and produces advice; it does not scan, attack or change a target.</p><a class="button button-light" href="security-defense/README.md">Read the defensive security library <span aria-hidden="true">↗</span></a>
+        <div><p class="eyebrow">A shared engineering concern</p><h2 id="security-title">How projects handle <em>untrusted input</em></h2><p>The security work connects agentic AI, external data and service boundaries. The prototype only reviews sanitized evidence and produces advice; it does not scan, attack or change a target.</p><a class="button button-light" href="security-defense/README.md">Read the defensive security library <span aria-hidden="true">↗</span></a>
           <details class="security-method"><summary>Inspect the mathematical model and its limits</summary><div><p><code>P = impact × exposure × exploitability</code> is an ordinal sorting aid, not a probability. A graph min-cut identifies the lowest modeled hardening-cost boundary between an entry point and a critical asset. A robust max-min planner chooses authorized controls under a budget and scenario uncertainty.</p><p><strong>Reviewed foundations:</strong> NIST, CISA, FIRST, MITRE and published quantum-computing results. <strong>Prototype proposals:</strong> the index weights, graph costs and scenario coverage units are tested only on synthetic examples and have not been independently validated by cybersecurity experts.</p><a href="security-defense/RESEARCH.md">Read the research and evidence register →</a></div></details>
         </div>
         <div class="security-principles"><div><span>01</span><strong>Evidence before claims</strong><p>Separate observed behavior from assumptions.</p></div><div><span>02</span><strong>Human-owned changes</strong><p>Review and test recommendations before applying them.</p></div><div><span>03</span><strong>Controls with limits</strong><p>Show what was tested—and what remains unverified.</p></div></div>
