@@ -17,7 +17,15 @@
 <main id="content" class="fieldnotes"><h1>Inference Fieldnotes</h1>
 <p class="lead">How does a task find its model? These notes follow local AI projects through three decisions: choose a model, send the request and check what came back.</p>
 <figure><img src="../assets/inference-fieldnotes/threaded-machines.png" alt="A wooden switch, interlocking brass plates and a folded glass lens joined by a single thread." width="1774" height="887"><figcaption>Three instruments for routing, exchange and inspection. An editorial illustration created for this collection.</figcaption></figure>
-<div class="contents"><a href="#route">Task routing</a><a href="#exchange">Application clients</a><a href="#lens">Research prototypes</a></div>
+<div class="contents"><a href="#antigravity-and-junie">Antigravity and Junie</a><a href="#route">Task routing</a><a href="#exchange">Application clients</a><a href="#lens">Research prototypes</a></div>
+<section id="antigravity-and-junie">
+<h2>Building with Antigravity and Junie</h2>
+<h3>Antigravity agents for local data analysis</h3>
+<p>One Python agent uses Antigravity to send data engineering questions to <code>qwen2.5-coder:7b</code> on the same machine. Its instructions cover Polars, DuckDB and SQL. A second agent uses Nemotron by default and can call three local tools through the Model Context Protocol (MCP). Its task is to compare department sales totals from Polars and DuckDB and report any discrepancy.</p>
+<h3>From a Junie plan to Job Intelligence</h3>
+<p>The Job Intelligence workspace contains a Junie development plan for importing job listings, explaining matches and tracking applications. The plan makes local model support optional. In the application, the generation service checks whether Ollama is enabled before it sends a prompt to Qwen. The plan identifies Junie. Its edition is unconfirmed.</p>
+<p><a href="job-intelligence-platform.html">Explore the Job Intelligence case study</a> or <a href="#exchange">see how its local model client works</a>.</p>
+</section>
 <section id="route"><h2><img src="../assets/inference-fieldnotes/route.svg" width="40" height="40" alt="">Task routing</h2>
 <p>The data engineering agent sends questions about Python, SQL, Polars and DuckDB to a local service configured with <code>qwen2.5-coder:7b</code>. A separate routing table assigns documentation work to <code>qwen3-fast:4b</code> and supervision to Nemotron.</p>
 <p>The documentation route exposed a practical issue: a response could arrive successfully yet include more text than the caller expected. The project log records a later Qwen check that passed with a constrained response. The MCP client likewise checks tool results against data calculations.</p>
