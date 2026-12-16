@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 150" role="img" aria-labelledby="t d">
+<title id="t">Two routes to a local model</title><desc id="d">Job Intelligence calls the generate endpoint. Career Intelligence calls the chat endpoint. Both use a local Ollama service.</desc>
+<rect width="480" height="150" rx="12" fill="#f7f2e8"/>
+<g fill="none" stroke="#793b53" stroke-width="3"><path d="M150 40h40q22 0 32 18l12 16h47M150 111h40q22 0 32-19l12-18"/><circle cx="234" cy="74" r="4" fill="#793b53"/></g>
+<g fill="#29262a" font-family="system-ui,sans-serif" font-size="16"><text x="14" y="34">Job Intelligence</text><text x="14" y="55" font-size="13">generate</text><text x="14" y="103">Career Intelligence</text><text x="14" y="124" font-size="13">chat</text><text x="294" y="80">Local Ollama service</text></g></svg>

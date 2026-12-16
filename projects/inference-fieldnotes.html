@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference Fieldnotes | Qwen and local AI projects by Doncho Panayotov</title>
+<meta name="description" content="Follow Qwen from task routing to local generation. Explore how the data agent, Job Intelligence and research prototypes use model interfaces.">
+<link rel="canonical" href="https://unpapamericano.github.io/engineering-portfolio/projects/inference-fieldnotes.html">
+<meta property="og:image" content="https://unpapamericano.github.io/engineering-portfolio/assets/inference-fieldnotes/threaded-machines.png">
+<link rel="stylesheet" href="atlas.css"><link rel="icon" href="../favicon.svg">
+<style>
+.fieldnotes {max-width:64rem} .fieldnotes p {max-width:66ch} .fieldnotes figure {margin:1.6rem 0} .fieldnotes figure img {display:block;width:100%;height:auto} .fieldnotes figcaption {margin-top:.5rem;color:#594b51}
+.fieldnotes section {border-top:1px solid #d6c6c7;margin-top:2rem;padding-top:1rem}
+.fieldnotes h2 {display:flex;align-items:center;gap:.65rem;font-size:clamp(1.6rem,4vw,2.4rem)}
+.fieldnotes .schematic {max-width:32rem} .fieldnotes .contents {display:flex;flex-wrap:wrap;gap:1rem}
+</style></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><nav aria-label="Main navigation"><a href="../index.html">Engineering portfolio</a><a href="index.html">Project atlas</a><a href="model-strategy.html">Model strategy</a></nav></header>
+<main id="content" class="fieldnotes"><h1>Inference Fieldnotes</h1>
+<p class="lead">How does a task find its model? These notes follow local AI projects through three decisions: choose a model, send the request and check what came back.</p>
+<figure><img src="../assets/inference-fieldnotes/threaded-machines.png" alt="A wooden switch, interlocking brass plates and a folded glass lens joined by a single thread." width="1774" height="887"><figcaption>Three instruments for routing, exchange and inspection. An editorial illustration created for this collection.</figcaption></figure>
+<div class="contents"><a href="#route">Task routing</a><a href="#exchange">Application clients</a><a href="#lens">Research prototypes</a></div>
+<section id="route"><h2><img src="../assets/inference-fieldnotes/route.svg" width="40" height="40" alt="">Task routing</h2>
+<p>The data engineering agent sends questions about Python, SQL, Polars and DuckDB to a local service configured with <code>qwen2.5-coder:7b</code>. A separate routing table assigns documentation work to <code>qwen3-fast:4b</code> and supervision to Nemotron.</p>
+<p>The documentation route exposed a practical issue: a response could arrive successfully yet include more text than the caller expected. The project log records a later Qwen check that passed with a constrained response. The MCP client likewise checks tool results against data calculations.</p>
+<p><a href="polars-expert-agent.html">Compare the Polars API</a> to see how code can compute a sales total that a model might explain.</p></section>
+<section id="exchange"><h2><img src="../assets/inference-fieldnotes/exchange.svg" width="40" height="40" alt="">Application clients</h2>
+<p><a href="job-intelligence-platform.html">Job Intelligence</a> can send a prompt to Ollama on the same machine. Its optional generation service defaults to <code>qwen2.5</code>. Career Intelligence uses <code>qwen3:8b</code> in its chat client, checks that the model is available and reads token counts from the response.</p>
+<figure class="schematic"><img src="../assets/inference-fieldnotes/local-endpoints.svg" alt="Job Intelligence uses generate and Career Intelligence uses chat. Both clients use Ollama locally."><figcaption>The two clients use the same service interface in separate applications.</figcaption></figure></section>
+<section id="lens"><h2><img src="../assets/inference-fieldnotes/lens.svg" width="40" height="40" alt="">Research prototypes</h2>
+<p>The <a href="autonomous-scientific-agent.html">Scientific Research Agent</a> has a local configuration naming <code>qwen3:8b</code>. An older checkout lists Llama 2 and Mistral. These settings identify candidates for a repeatable comparison.</p>
+<p>Two separate health research scripts select <code>google/medgemma-1.5-4b-it</code>. One loads the model and calls generation directly. The other constructs a pipeline. The comparison covers how the scripts invoke the model. Clinical performance remains unevaluated.</p>
+<p>The <a href="model-strategy.html">model evaluation guide</a> sets out how to compare outputs, source attribution and resource use on fixed examples.</p></section>
+<p><small>Based on local source inspection and historical project notes. Inference was not rerun for this collection.</small></p></main>
+<footer>Doncho Panayotov · Engineering portfolio</footer></body></html>
