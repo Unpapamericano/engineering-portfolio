@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><meta name="referrer" content="no-referrer">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f1e8">
@@ -204,10 +204,10 @@
 
     <section class="atlas-search shell" aria-labelledby="search-title">
       <div><p class="eyebrow">Find something specific</p><h2 id="search-title">Search the project archive.</h2><p>Search names, tools and use cases across the complete atlas.</p></div>
-      <form class="search-form" action="projects/index.html#directory" method="get">
+      <form class="search-form" hidden action="projects/index.html#directory" method="get">
         <label for="project-query">Project, technology or question</label>
-        <div class="search-row"><input id="project-query" name="q" type="search" placeholder="Try RAG, CSV or APIs…" autocomplete="off"><label class="sr-only" for="project-area">Project area</label><select id="project-area" name="area"><option>All areas</option><option>Research</option><option>Analytics</option><option>Systems</option><option>Interfaces</option></select><button class="button button-primary" type="submit">Search atlas <span aria-hidden="true">→</span></button></div>
-      </form>
+        <div class="search-row"><input id="project-query" type="search" placeholder="Try RAG, CSV or APIs…" autocomplete="off"><label class="sr-only" for="project-area">Project area</label><select id="project-area" ><option>All areas</option><option>Research</option><option>Analytics</option><option>Systems</option><option>Interfaces</option></select><button class="button button-primary" type="submit">Search atlas <span aria-hidden="true">→</span></button></div>
+      </form><noscript><a href="projects/index.html#directory">Browse all projects</a></noscript>
     </section>
 
     <section class="about shell" id="about" aria-labelledby="about-title">
@@ -216,6 +216,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-inner"><span>© 2026 Doncho Panayotov</span><span>Built for clarity, evidence and useful exploration.</span><a href="#main">Back to top ↑</a></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>© 2026 Doncho Panayotov</span><a href="privacy.html">Privacy and site information</a><a href="#main">Back to top ↑</a></div></footer>
 </body>
 </html>

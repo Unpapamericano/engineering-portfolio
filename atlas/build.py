@@ -40,12 +40,12 @@ def link(key):
 def page(filename, title, summary, body, js=False):
     script = '<script src="atlas.js" defer></script>' if js else ''
     (OUT / filename).write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(title)} | Doncho Panayotov</title><meta name="description" content="{h(summary)}">
 <link rel="canonical" href="{SITE}projects/{filename}"><link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="atlas.css">{script}</head><body>
 <a class="skip" href="#content">Skip to content</a><header><nav><a href="../index.html">DP / DATA SCIENCE</a><a href="index.html">Project atlas</a><a href="model-strategy.html">Model strategy</a><a href="../index.html#about">About</a></nav></header>
-<main id="content">{body}</main><footer>Doncho Panayotov · Engineering portfolio</footer></body></html>''', encoding="utf-8")
+<main id="content">{body}</main><footer>Doncho Panayotov · Engineering portfolio · <a href="../privacy.html">Privacy and site information</a></footer></body></html>''', encoding="utf-8")
 
 def source_url(key, p):
     if p["source"].startswith("site:"):

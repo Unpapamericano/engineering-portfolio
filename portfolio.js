@@ -23,4 +23,19 @@
   for (const filter of filters) {
     filter.addEventListener('click', () => applyFilter(filter.dataset.filter));
   }
+  const searchForm = document.querySelector('.search-form');
+  if (searchForm?.addEventListener) {
+    searchForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const params = new URLSearchParams();
+      const query = document.querySelector('#project-query').value.trim();
+      const area = document.querySelector('#project-area').value;
+      if (query) params.set('q', query);
+      if (area !== 'All areas') params.set('area', area);
+      const target = new URL(searchForm.action);
+      if (params.size) target.hash = 'directory?' + params;
+      location.assign(target);
+    });
+    searchForm.hidden = false;
+  }
 })();

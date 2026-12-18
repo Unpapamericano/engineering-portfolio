@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {resolve} from 'node:path';
 import vm from 'node:vm';
@@ -16,7 +16,7 @@ test('portfolio landing page groups security use across the existing projects', 
   assert.match(home, /projects\/job-intelligence-platform\.html/);
   assert.match(home, /projects\/polars-expert-agent\.html/);
   assert.match(home, /not been independently validated by cybersecurity experts/);
-  assert.match(home, /name="q" type="search"/);
+  assert.match(home, /id="project-query" type="search"/);
   assert.match(home, /data-filter="security"/);
   assert.match(style, /prefers-reduced-motion/);
   assert.match(style, /max-width: 640px/);
@@ -62,4 +62,16 @@ test('portfolio filters update project visibility and the accessible result coun
   filters[0].click();
   assert.deepEqual(cards.map(card=>card.hidden), [false,false,false,false]);
   assert.equal(count.textContent, '4 projects');
+});
+
+test('search fallback omits form values and all public pages link to privacy information', () => {
+  const form = home.match(/<form class="search-form"[\s\S]*?<\/form>/)[0];
+  assert.doesNotMatch(form, /\bname=/);
+  const pages = ['index.html', 'prompt-safety/index.html', ...readdirSync(resolve(root, 'projects'))
+    .filter(name => name.endsWith('.html')).map(name => 'projects/' + name)];
+  for (const path of pages) {
+    const html = readFileSync(resolve(root, path), 'utf8');
+    assert.match(html, /name="referrer" content="no-referrer"/, path);
+    assert.ok(html.includes('href="' + (path.includes('/') ? '../' : '') + 'privacy.html"'), path);
+  }
 });
