@@ -238,3 +238,9 @@ h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; lette
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.security-principles .security-method { margin: 0; border-top: 0; min-width: 0; }
+.security-principles .security-method summary { padding-block: 1rem; font-size: 1rem; }
+.security-principles .security-method p { margin-bottom: .85rem; font-size: .94rem; line-height: 1.6; }
+.security-principles .security-method a { text-decoration: underline; text-underline-offset: .2em; }
+.security-principles .security-method :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }

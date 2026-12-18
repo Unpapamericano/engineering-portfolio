@@ -157,10 +157,39 @@
 
     <section class="security-section" id="security" aria-labelledby="security-title">
       <div class="shell security-layout">
-        <div><p class="eyebrow">A shared engineering concern</p><h2 id="security-title">How projects handle <em>untrusted input</em></h2><p>The security work connects agentic AI, external data and service boundaries. The prototype only reviews sanitized evidence and produces advice; it does not scan, attack or change a target.</p><a class="button button-light" href="security-defense/README.md">Read the defensive security library <span aria-hidden="true">↗</span></a>
+        <div><p class="eyebrow">Agent security and data privacy</p><h2 id="security-title">Who can <em>approve an action?</em></h2><p>An agent can flag a problem. A person decides whether to act. Explore how the governance demo enforces that boundary and how the defensive library helps reviewers prioritize safeguards using sanitized findings.</p><a class="button button-light" href="security-defense/README.md">Read the defensive security library <span aria-hidden="true">↗</span></a>
           <details class="security-method"><summary>Inspect the mathematical model and its limits</summary><div><p><code>P = impact × exposure × exploitability</code> is an ordinal sorting aid, not a probability. A graph min-cut identifies the lowest modeled hardening-cost boundary between an entry point and a critical asset. A robust max-min planner chooses authorized controls under a budget and scenario uncertainty.</p><p><strong>Reviewed foundations:</strong> NIST, CISA, FIRST, MITRE and published quantum-computing results. <strong>Prototype proposals:</strong> the index weights, graph costs and scenario coverage units are tested only on synthetic examples and have not been independently validated by cybersecurity experts.</p><a href="security-defense/RESEARCH.md">Read the research and evidence register →</a></div></details>
         </div>
-        <div class="security-principles"><div><span>01</span><strong>Evidence before claims</strong><p>Separate observed behavior from assumptions.</p></div><div><span>02</span><strong>Human-owned changes</strong><p>Review and test recommendations before applying them.</p></div><div><span>03</span><strong>Controls with limits</strong><p>Show what was tested—and what remains unverified.</p></div></div>
+        <div class="security-principles" id="security-evidence">
+          <p class="eyebrow">Cybersecurity / Explore the evidence</p>
+          <details class="security-method" open>
+            <summary>Tested · Can an agent approve its own action?</summary>
+            <div>
+              <p>In the Enterprise Agentic AI Governance demo, a warehouse agent flagged a stock exception. The system blocked self-approval. A reviewer approved the request and an operator simulated the action once.</p>
+              <p><strong>Local Agent Assurance passed all four checks.</strong> The other three covered a provider timeout that preserved human review, an unexpected field that blocked a proposal, and an emergency stop that survived a database restart.</p>
+              <p>17 December 2026 · Windows · Synthetic inventory · Mock provider · Governance revision <code>9ed7bc7</code>. The existing suite also passed 18 tests with overlapping coverage. The demo uses simulated identities.</p>
+            </div>
+          </details>
+          <details class="security-method">
+            <summary>Research · What could a failure report disclose?</summary>
+            <div>
+              <p>NVIDIA AutoFA groups failed agent runs by likely cause. A grader can reject a valid answer. Review those cases before changing the model.</p>
+              <p>A trace can include prompts, responses and private records. The proposed pilot starts with synthetic examples, keeps raw traces local and shares only check names and outcomes. Review generated Python detectors in an isolated environment before use.</p>
+              <p>External research reviewed at <code>7675bca</code>. The local checks ran independently of AutoFA.</p>
+              <a href="https://github.com/NVIDIA/AutoFA/blob/7675bca5bc199e8bd384d92367543cdfd0f2bc2c/eval_data/README.md">Explore NVIDIA’s sample reports ↗</a><br>
+              <a href="https://github.com/NVIDIA/AutoFA/blob/7675bca5bc199e8bd384d92367543cdfd0f2bc2c/SECURITY.md">Review AutoFA’s security boundaries ↗</a>
+            </div>
+          </details>
+          <details class="security-method">
+            <summary>Proposed · What should each project test next?</summary>
+            <div>
+              <p><a href="projects/autonomous-scientific-agent.html">Scientific Research Agent</a> · Give the agent a fictional paper containing an instruction. Verify that it cites evidence and ignores the embedded request to use a tool.</p>
+              <p><a href="projects/job-intelligence-platform.html">Job Intelligence Platform</a> · Create two fictional accounts. Confirm that each can read only its own saved results.</p>
+              <p><a href="projects/polars-expert-agent.html">Polars Expert Agent</a> · Interrupt a synthetic CSV import. Check for leftover data across sessions and compare retry totals with a known answer.</p>
+              <a href="projects/model-strategy.html">Compare local model options →</a>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
