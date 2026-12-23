@@ -12,14 +12,20 @@ const base = "https://unpapamericano.github.io/engineering-portfolio/"
 
 func validate(data []byte, pages map[string]bool) error {
 	var sitemap struct {
-		XMLName   xml.Name `xml:"urlset"`
-		Locations []string `xml:"url>loc"`
+		XMLName xml.Name `xml:"http://www.sitemaps.org/schemas/sitemap/0.9 urlset"`
+		URLs    []struct {
+			Locations []string `xml:"http://www.sitemaps.org/schemas/sitemap/0.9 loc"`
+		} `xml:"http://www.sitemaps.org/schemas/sitemap/0.9 url"`
 	}
 	if err := xml.Unmarshal(data, &sitemap); err != nil {
 		return err
 	}
 	seen := make(map[string]bool)
-	for _, location := range sitemap.Locations {
+	for i, entry := range sitemap.URLs {
+		if len(entry.Locations) != 1 {
+			return fmt.Errorf("sitemap entry %d must contain exactly one loc", i+1)
+		}
+		location := entry.Locations[0]
 		path, ok := strings.CutPrefix(location, base)
 		if !ok {
 			return fmt.Errorf("unexpected origin or path: %q", location)
@@ -45,7 +51,7 @@ func validate(data []byte, pages map[string]bool) error {
 
 func main() {
 	pages := make(map[string]bool)
-	for _, dir := range []string{"", "projects/"} {
+	for _, dir := range []string{"", "projects/", "prompt-safety/"} {
 		entries, err := os.ReadDir("./" + dir)
 		if err != nil {
 			log.Fatal(err)
