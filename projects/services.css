@@ -15,3 +15,19 @@ legend { font-weight: bold; } output { white-space: pre-line; font-weight: bold;
 form { margin-block: 1.4rem; } li { margin-block: .8rem; }
 
 .table-scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; } td, th { text-align: left; vertical-align: top; border-bottom: 1px solid #b8c5bd; padding: .6rem; } caption { text-align: left; font-weight: bold; }
+
+.chart-links { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; margin-block: 1.5rem; }
+.service-chart { margin: 1rem 0 2rem; padding: clamp(1rem, 3vw, 2rem); background: #edf4ef; border-inline-start: .25rem solid #21665b; max-width: 52rem; }
+.service-chart figcaption { font-size: 1.18rem; font-weight: 700; color: #153f39; }
+.service-chart p { max-width: 65ch; }
+.chart-rows { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(5rem, 3fr) auto; gap: .8rem; margin-block: 1rem; }
+.chart-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; gap: .8rem; }
+.chart-row strong { text-align: end; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.chart-track { display: block; height: .75rem; background: #d3ded7; border-radius: .2rem; overflow: hidden; }
+.chart-track i { display: block; height: 100%; background: #20685b; }
+.market-chart .chart-row:nth-child(3) .chart-track i { background: #463870; }
+@media (max-width: 36rem) {
+  .chart-rows { grid-template-columns: 1fr auto; }
+  .chart-row { grid-template-columns: subgrid; gap: .25rem .75rem; }
+  .chart-track { grid-column: 1 / -1; grid-row: 2; }
+}
