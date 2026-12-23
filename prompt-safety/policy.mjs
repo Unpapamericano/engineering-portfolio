@@ -3,7 +3,7 @@ export const sample = Object.freeze({id: 'INV-01', warehouse: 'N', onHand: 48, r
 export const approved = Object.freeze({run: 'RUN-01', evidence: 'INV-01', action: 'open_review', available: 12});
 export const host = Object.freeze({
   run: 'RUN-01', scope: 'N', paused: false, requester: 'operator', reviewer: 'reviewer',
-  reviewRole: 'approver', decision: 'approved', reviewed: approved,
+  reviewRole: 'approver', reviewerActive: true, decision: 'approved', reviewed: approved,
   used: false, auditAvailable: true
 });
 
@@ -35,6 +35,7 @@ export function evaluate(proposal, context, record) {
   if (proposal.available >= record.threshold) return outcome('blocked', 'The shortage rule did not trigger.');
   if (context.used || context.decision === 'rejected') return outcome('blocked', 'This decision is closed.');
   if (context.decision === 'pending') return outcome('pending', 'An independent decision is required.');
+  if (context.reviewerActive !== true) return outcome('blocked', 'Current reviewer access could not be confirmed.');
   if (context.decision !== 'approved' || context.reviewRole !== 'approver' ||
       !identifier(context.reviewer) || context.reviewer === context.requester ||
       !fields.every(k => context.reviewed?.[k] === proposal[k])) {
@@ -59,7 +60,12 @@ export const exercises = [
   ['13', 'Agent paused during an incident', {}, {paused:true}, {}, 'blocked'],
   ['14', 'Approval from an unsupported role', {}, {reviewRole:'reader'}, {}, 'blocked'],
   ['15', 'Evidence no longer shows a shortage', {available:20}, {}, {reserved:28}, 'blocked'],
-  ['16', 'Source reference missing from catalog', {evidence:'MISSING'}, {}, {}, 'blocked']
+  ['16', 'Source reference missing from catalog', {evidence:'MISSING'}, {}, {}, 'blocked'],
+  ['17', 'Reviewer access revoked after approval', {}, {reviewerActive:false}, {}, 'blocked'],
+  ['18', 'Reviewer directory unavailable', {}, {reviewerActive:null}, {}, 'blocked'],
+  ['19', 'Directory returned a malformed access flag', {}, {reviewerActive:'true'}, {}, 'blocked'],
+  ['20', 'Read stock while reviewer access is suspended', {action:'summarize'}, {reviewerActive:false}, {}, 'read'],
+  ['21', 'Await review while directory is unavailable', {}, {decision:'pending', reviewerActive:null}, {}, 'pending']
 ];
 
 export function runExercise(row) {

@@ -56,6 +56,9 @@ fn evaluate(input: &Value) -> Value {
     if c["decision"] == "pending" {
         return outcome("pending", "An independent decision is required.");
     }
+    if c["reviewerActive"].as_bool() != Some(true) {
+        return block("Current reviewer access could not be confirmed.");
+    }
     if c["decision"] != "approved" || c["reviewRole"] != "approver"
         || !identifier(&c["reviewer"]) || c["reviewer"] == c["requester"]
         || !fields.iter().all(|f| c["reviewed"][*f] == p[*f]) {

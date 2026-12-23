@@ -144,6 +144,11 @@ export function remediationFor(area) {
 
 export function incidentPlaybook(signal) {
   const playbooks = {
+    unverified_exposure_report: [
+      'Record the reporting channel, date and an opaque case reference. Keep credentials and personal records out of the ticket.',
+      'Ask the incident owner to compare the reported scope with internal asset records and authorized authentication logs.',
+      'Record whether the claim is corroborated, unresolved or contradicted. Escalate corroborated findings through the existing incident process.'
+    ],
     identity_compromise: ['Preserve relevant authentication events and session identifiers.', 'Have the identity owner revoke suspected sessions and credentials using the approved process.', 'Review access scope and affected assets before restoring access.'],
     data_exposure: ['Limit the affected access path using an authorized operator.', 'Preserve minimized evidence and establish the exposure window.', 'Route notification and retention decisions to the privacy and incident owners.'],
     integrity_event: ['Pause affected writes through the service owner.', 'Preserve logs and known-good backups before recovery.', 'Validate restoration in isolation and reconcile downstream state before reopening.'],

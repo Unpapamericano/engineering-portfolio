@@ -86,6 +86,16 @@ test('incident response suggestions execute no containment action', () => {
   assert.equal(result.requiresIncidentOwner, true);
 });
 
+test('an unverified exposure report returns a human review plan without containment', async () => {
+  const {default:fixture} = await import('../fixtures/synthetic-review.mjs');
+  const review = reviewSecurityEvidence({...fixture, incidentSignal:'unverified_exposure_report'});
+  assert.equal(review.incident.requiresIncidentOwner, true);
+  assert.equal(review.incident.actionsExecuted, 0);
+  assert.equal(review.reviewBoundary.networkRequests, 0);
+  assert.ok(review.incident.recommendedActions.some(action => action.includes('unresolved')));
+  assert.ok(review.recommendations.every(item => !item.action.applied));
+});
+
 test('agent returns a review plan while reporting zero execution effects', async () => {
   const {default:demo} = await import('../fixtures/synthetic-review.mjs');
   const result = reviewSecurityEvidence(demo);
