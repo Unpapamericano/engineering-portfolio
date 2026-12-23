@@ -30,6 +30,6 @@ The landing page includes question-led navigation, topic filters for the feature
 
 From the repository root, run `bun tools/verify.mjs` with Go on PATH. Tested with Bun 1.4.5 and Go 1.27.5. The first run may compile the Go standard library. The static website runs independently of both tools.
 
-The command runs the prompt safety and defensive security suites, tests the sitemap validator, then checks every HTML file directly in the repository root, `projects/`, and `prompt-safety/` against sitemap.xml. It stops on failure. The check compares exact filenames even on Windows, rejects duplicate destinations and checks the published URL prefix. It makes no HTTP requests.
+The command runs the service planner, prompt safety and defensive security suites, tests the sitemap validator, then checks every HTML file directly in the repository root, `projects/`, and `prompt-safety/` against sitemap.xml. It stops on failure. The check compares exact filenames even on Windows, rejects duplicate destinations and checks the published URL prefix. It makes no HTTP requests.
 
-To run just the JavaScript checks with Node, use `node --test prompt-safety/test.mjs security-defense/test/core.test.mjs security-defense/test/site.test.mjs`. To inspect the sitemap separately, use `go run tools/sitemap.go`.
+To run just the JavaScript checks with Node, use `node --test projects/services.test.mjs prompt-safety/test.mjs security-defense/test/core.test.mjs security-defense/test/site.test.mjs`. To inspect the sitemap separately, use `go run tools/sitemap.go`.
