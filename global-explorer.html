@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Compare 2023 GDP, real growth and internet use across 217 economies using World Bank data. A data analysis project by Doncho Panayotov.">
+<title>Global Data Explorer · Doncho Panayotov</title>
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#10233f;--blue:#155eef;--orange:#b34508;--border:#d2dfec;--muted:#485e73;--paper:#f7f9fc}
+@media(prefers-color-scheme:dark){:root{--background:#0e1e34;--foreground:#eff6ff;--blue:#80b5ff;--orange:#ffa36f;--border:#3b4e62;--muted:#bdcce1;--paper:#0b1426}}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 4vw 50px;max-width:1180px;background:var(--paper);font:16px/1.55 system-ui,sans-serif;color:var(--foreground)}
+nav,footer,.viz-row,.viz-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav{padding:24px 0;border-bottom:1px solid var(--border)}nav b{margin-right:auto}a{color:var(--blue);text-underline-offset:4px}
+h1{font:500 clamp(2.4rem,5vw,4.6rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:40px 0 16px}
+h2,h3{margin:0}p{max-width:74ch}main{background:var(--background);padding:clamp(12px,3vw,34px);border:1px solid var(--border);border-radius:16px;margin:26px 0}
+input,button,select{font:inherit;color:inherit;background:var(--background);border:1px solid var(--border);border-radius:8px;min-height:44px;padding:8px 12px;max-width:100%}
+button,select,.cursor-interaction{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+button:hover:enabled{border-color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.form-label{display:grid;min-width:0;gap:5px;font-weight:500;max-width:100%}
+.viz-controls label{flex:1 1 232px}hr{width:100%;border:0;border-top:1px solid var(--border)}
+.text-small{font-size:.875rem}.text-muted{color:var(--muted)}.card{padding:16px;background:var(--paper);border-radius:10px}
+table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:8px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.text-end{text-align:right}td,.tabular-nums{font-variant-numeric:tabular-nums}td button{text-align:left;border:0;color:var(--blue)}
+footer{margin-top:32px}.table-responsive{overflow-x:auto}
+@media(max-width:500px){#dpAtlas .top{padding-inline-end:0!important}#dpAtlas .statrow{grid-template-columns:1fr!important}#dpAtlas .statrow button{justify-self:start}}
+</style></head>
+<body><nav><b>Doncho Panayotov</b><a href="https://unpapamericano.github.io/engineering-portfolio/">Portfolio</a><a href="https://github.com/Unpapamericano">GitHub</a></nav>
+<h1>Global Data Explorer</h1>
+<p id="lead">Compare internet use, economic output and real growth across 217 economies in 2023.</p>
+<main><div id="dpAtlas">
+<style>
+#dpAtlas{color:var(--foreground);display:grid;gap:14px;min-width:0}
+#dpAtlas>div{min-width:0}
+#dpAtlas .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-inline-end:0}
+#dpAtlas .geo svg{display:block;width:100%;height:auto}
+#dpAtlas .geo{background:color-mix(in srgb,var(--blue) 4%,var(--background));border-radius:10px;overflow:hidden}
+#dpAtlas .geo path[data-iso]:hover{stroke:var(--foreground);stroke-width:1.75}
+#dpAtlas .scale{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#dpAtlas .scale span{display:inline-flex;gap:5px;align-items:center}
+#dpAtlas .scale i{height:12px;width:16px;border-radius:2px}
+#dpAtlas .stat{font-size:1.18em;font-weight:500;overflow-wrap:anywhere}
+#dpAtlas .bar{position:relative;height:9px;min-width:40px;background:color-mix(in srgb,var(--foreground) 7%,transparent)}
+#dpAtlas .bar i{position:absolute;height:100%}
+#dpAtlas .statrow{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:10px;align-items:center}
+#dpAtlas .label{overflow-wrap:anywhere}
+#dpAtlas .full{display:grid;gap:10px}
+#dpAtlas .geo .cursor-interaction{transition:opacity .15s}
+@media(prefers-reduced-motion:reduce){#dpAtlas .geo .cursor-interaction{transition:none}}
+</style>
+<div class="top"><strong id="edition"></strong><label class="form-label"><span id="ll"></span><select id="lang" class="form-select"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option></select></label></div>
+<div class="viz-controls"><label class="form-label"><span id="il"></span><select id="metric" class="form-select"></select></label><label class="form-label"><span id="rl"></span><select id="region" class="form-select"></select></label></div>
+<div id="geo" class="geo"></div>
+<div class="scale text-small" id="scale"></div>
+<div class="text-small text-muted" id="source"></div>
+<div class="card full">
+<div class="statrow"><div id="focus" class="stat tabular-nums" aria-live="polite"></div><button id="pin" class="btn"></button></div>
+<div id="detail" class="text-small"></div>
+</div>
+<div class="viz-controls"><label class="form-label"><span id="sl"></span><input id="term" class="form-control" type="search"></label><label class="form-label"><span id="pl"></span><select id="place" class="form-select"></select></label></div>
+<hr>
+<div class="statrow"><h3 id="compare"></h3><button class="btn btn-ghost" id="clear"></button></div>
+<div class="text-small" id="limit"></div>
+<div id="bars" class="full"></div>
+<div id="diff" aria-live="polite" class="tabular-nums"></div>
+<hr>
+<div class="viz-row"><h3 id="tablehead"></h3><button class="btn" id="sort"></button></div>
+<div class="table-responsive"><table class="table table-sm"><thead><tr><th id="econ"></th><th id="value" class="text-end"></th></tr></thead><tbody id="results"></tbody></table></div>
+<div class="viz-row"><button class="btn" id="prev"></button><span id="pages" aria-live="polite"></span><button class="btn" id="next"></button></div>
+</div>
+<script>
+(()=>{
+const R=document.getElementById("dpAtlas"), $=k=>R.querySelector("#"+k)
+const rows=[["ABW","AW","Aruba","533","Americas","Caribbean",null,3746575418.99441,9.51622771131406,-70.0167,12.5167],["AFG","AF","Afghanistan","004","Asia","Southern Asia",15.92840004,17152234636.8715,2.26694373649188,69.1761,34.5228],["AGO","AO","Angola","024","Africa","Middle Africa",37.88589859,106042349567.303,1.32016587073456,13.242,-8.81155],["ALB","AL","Albania","008","Europe","Southern Europe",83.13559161,23500287445.9735,4.01097232686915,19.8172,41.3317],["AND","AD","Andorra","020","Europe","Southern Europe",94.21499634,3785067331.88242,2.58355480961319,1.5218,42.5075],["ARE","AE","United Arab Emirates","784","Asia","Western Asia",100,522622268401.125,4.30113648499413,54.3705,24.4764],["ARG","AR","Argentina","032","Americas","South America",89.22897166,654652873914.221,-1.85083248050834,-58.4173,-34.6118],["ARM","AM","Armenia","051","Asia","Western Asia",79.99663036,24185982215.6543,8.29999999959539,44.509,40.1596],["ASM","AS","American Samoa","016","Oceania","Polynesia",null,null,null,-170.691,-14.2846],["ATG","AG","Antigua and Barbuda","028","Americas","Caribbean",72.12409973,2054096296.2963,3.86550160079324,-61.8456,17.1175],["AUS","AU","Australia","036","Oceania","Australia and New Zealand",96.1160965,1738669924214.89,3.47924657926374,149.129,-35.282],["AUT","AT","Austria","040","Europe","Western Europe",95.33467117,518909198470.672,-0.680000804559484,16.3798,48.2201],["AZE","AZ","Azerbaijan","031","Asia","Western Asia",89,72428470588.2353,1.35447749115767,49.8932,40.3834],["BDI","BI","Burundi","108","Africa","Eastern Africa",7.172299862,3419558408.35408,3.25476897326196,29.3639,-3.3784],["BEL","BE","Belgium","056","Europe","Western Europe",94.62625074,650779364363.737,1.56125539542029,4.36761,50.8371],["BEN","BJ","Benin","204","Africa","Western Africa",32.39400101,23110664892.0396,6.40276174776022,2.6323,6.4779],["BFA","BF","Burkina Faso","854","Africa","Western Africa",25.36120033,20106062971.6533,3.00027415814125,-1.53395,12.3605],["BGD","BD","Bangladesh","050","Asia","Southern Asia",44.50274195,437415333018.291,5.77511237007889,90.4113,23.7055],["BGR","BG","Bulgaria","100","Europe","Eastern Europe",80.38956462,102827238321.356,1.99810171327921,23.3238,42.7105],["BHR","BH","Bahrain","048","Asia","Western Asia",100,46192260638.2979,3.87811614845566,50.5354,26.1921],["BHS","BS","Bahamas, The","044","Americas","Caribbean",92.38729858,15386800000,5.11236752283575,-77.339,25.0661],["BIH","BA","Bosnia and Herzegovina","070","Europe","Southern Europe",83.3771539,27592361387.8597,1.99439463870574,18.4214,43.8607],["BLR","BY","Belarus","112","Europe","Eastern Europe",91.51249979,72478760370.4258,4.12654007153881,27.5766,53.9678],["BLZ","BZ","Belize","084","Americas","Central America",70.18720245,3050486678.83429,0.194689140225407,-88.7713,17.2534],["BMU","BM","Bermuda","060","Americas","Northern America",null,8602360000,4.33447280353832,-64.706,32.3293],["BOL","BO","Bolivia","068","Americas","South America",77.30039978,52340206946.4544,2.51636590154891,-66.1936,-13.9908],["BRA","BR","Brazil","076","Americas","South America",84.15060238,2191131765684.63,3.24165532906981,-47.9292,-15.7801],["BRB","BB","Barbados","052","Americas","Caribbean",69.67510223,7223248150,1.81419817804516,-59.6105,13.0935],["BRN","BN","Brunei Darussalam","096","Asia","South-eastern Asia",98.97039795,15095084656.1634,1.12764418162719,114.946,4.94199],["BTN","BT","Bhutan","064","Asia","Southern Asia",90.02140045,3012896789.79753,4.63215702969933,89.6177,27.5768],["BWA","BW","Botswana","072","Africa","Southern Africa",null,19413614078.7916,3.20806812224438,25.9201,-24.6544],["CAF","CF","Central African Republic","140","Africa","Middle Africa",13.8416996,3944026222.87049,0.69995505106526,21.6407,5.63056],["CAN","CA","Canada","124","Americas","Northern America",94.14530182,2196593836347.42,1.95308552199025,-75.6919,45.4215],["CHE","CH","Switzerland","756","Europe","Western Europe",97.34436623,928435275851.707,0.825560934124624,7.44821,46.948],["CHI","JG","Channel Islands","","Other","Other",null,12507320838.3932,3.71500590367266,null,null],["CHL","CL","Chile","152","Americas","South America",94.45742345,335802745366.38,0.677024831595858,-70.6475,-33.475],["CHN","CN","China","156","Asia","Eastern Asia",77.48267325,18270356654533.2,5.41600334493752,116.286,40.0495],["CIV","CI","Cote d'Ivoire","384","Africa","Western Africa",40.65284979,80780312569.1646,6.60000045209176,-4.0305,5.332],["CMR","CM","Cameroon","120","Africa","Middle Africa",42.24380112,48814501547.4313,3.34734833174292,11.5174,3.8721],["COD","CD","Congo, Dem. Rep.","180","Africa","Middle Africa",18.96789932,69843655425.2929,8.5334898318451,15.3222,-4.325],["COG","CG","Congo, Rep.","178","Africa","Middle Africa",43.15039825,15321055822.5167,1.90686426346754,15.2662,-4.2767],["COL","CO","Colombia","170","Americas","South America",77.33686322,366901643683.302,0.841819555752039,-74.082,4.60987],["COM","KM","Comoros","174","Africa","Eastern Africa",31.92749977,1449038897.52627,3.10000000893551,43.2418,-11.6986],["CPV","CV","Cabo Verde","132","Africa","Western Africa",74.59919739,2504525537.51069,4.7947613911073,-23.5087,14.9218],["CRI","CR","Costa Rica","188","Americas","Central America",85.39514799,87512637055.7736,4.79187732359398,-84.0089,9.63701],["CUB","CU","Cuba","192","Americas","Caribbean",69.55580139,null,-1.92937123169681,-82.3667,23.1333],["CUW","CW","Curacao","531","Americas","Caribbean",null,3281419347.37053,4.29999999999997,null,null],["CYM","KY","Cayman Islands","136","Americas","Caribbean",null,7308564554.25822,5.80436860954481,-81.3857,19.3022],["CYP","CY","Cyprus","196","Asia","Western Asia",91.22110357,35837935019.5693,6.00997348268073,33.3736,35.1676],["CZE","CZ","Czechia","203","Europe","Eastern Europe",85.99404818,345059295659.911,0.0475803308973752,14.4205,50.0878],["DEU","DE","Germany","276","Europe","Western Europe",92.4763763,4600722321000.08,-1.01038718484881,13.4115,52.5235],["DJI","DJ","Djibouti","262","Africa","Eastern Africa",64.75869751,3898447007.38798,6.80728257726545,43.1425,11.5806],["DMA","DM","Dominica","212","Americas","Caribbean",81.33650208,659311111.111111,3.65221012208734,-61.39,15.2976],["DNK","DK","Denmark","208","Europe","Northern Europe",98.77559197,403693442546.996,1.12683479946783,12.5681,55.6763],["DOM","DO","Dominican Republic","214","Americas","Caribbean",86.12689972,120456239153.739,2.19229848237939,-69.8908,18.479],["DZA","DZ","Algeria","012","Africa","Northern Africa",76.19760132,247923887214.655,4.10000000005964,3.05097,36.7397],["ECU","EC","Ecuador","218","Americas","South America",72.6943146,120792801000,1.8328406107788,-78.5243,-0.229498],["EGY","EG","Egypt, Arab Rep.","818","Africa","Northern Africa",74.01190186,395926075163.006,3.76028052279247,31.2461,30.0982],["ERI","ER","Eritrea","232","Africa","Eastern Africa",null,null,null,38.9183,15.3315],["ESP","ES","Spain","724","Europe","Southern Europe",95.44564516,1617877378076.5,2.35995451931173,-3.70327,40.4167],["EST","EE","Estonia","233","Europe","Northern Europe",93.18342241,41258930427.9948,-2.93184517487816,24.7586,59.4392],["ETH","ET","Ethiopia","231","Africa","Eastern Africa",20.33749962,135874093202.492,6.59424599357075,38.7468,9.02274],["FIN","FI","Finland","246","Europe","Northern Europe",93.51385075,294899799107.848,-1.21822913823434,24.9525,60.1608],["FJI","FJ","Fiji","242","Oceania","Melanesia",74.1160965,5488103901.85296,9.79376188731449,178.399,-18.1149],["FRA","FR","France","250","Europe","Western Europe",86.83635789,3064127581962.41,1.6329878323215,2.35097,48.8566],["FRO","FO","Faroe Islands","234","Europe","Northern Europe",null,3944059707.65358,3.4027037809503,-6.91181,61.8926],["FSM","FM","Micronesia, Fed. Sts.","583","Oceania","Micronesia",39.39889908,442721600,1.06873148874971,158.185,6.91771],["GAB","GA","Gabon","266","Africa","Middle Africa",68.19789886,21405968848.7598,2.43893665041031,9.45162,0.38832],["GBR","GB","United Kingdom","826","Europe","Northern Europe",95.44719696,3438548436680.44,0.27165001445033,-0.126236,51.5002],["GEO","GE","Georgia","268","Asia","Western Asia",81.88425624,30777833600.6515,7.83220126555726,44.793,41.71],["GHA","GH","Ghana","288","Africa","Western Africa",70.67430115,80547146875.6624,3.14009099763754,-0.20795,5.57045],["GIB","GI","Gibraltar","292","Europe","Southern Europe",null,null,null,null,null],["GIN","GN","Guinea","324","Africa","Western Africa",32.31560135,35927234442.3158,6.59471758417052,-13.7,9.51667],["GMB","GM","Gambia, The","270","Africa","Western Africa",48.72829819,2382262185.38179,5.91679576551141,-16.5885,13.4495],["GNB","GW","Guinea-Bissau","624","Africa","Western Africa",28.71240044,2076645026.23153,4.55739445259793,-15.1804,11.8037],["GNQ","GQ","Equatorial Guinea","226","Africa","Middle Africa",63.51950073,12541814272.8021,-7.4250553172124,8.7741,3.7523],["GRC","GR","Greece","300","Europe","Southern Europe",85.0102229,242946187738.269,2.13591131996631,23.7166,37.9792],["GRD","GD","Grenada","308","Americas","Caribbean",69.4131012,1336418518.51852,4.50000000000001,-61.7449,12.0653],["GRL","GL","Greenland","304","Americas","Northern America",null,3326543974.39193,0.865961986998158,-51.7214,64.1836],["GTM","GT","Guatemala","320","Americas","Central America",56.72669983,104298081428.769,3.52430434049013,-90.5328,14.6248],["GUM","GU","Guam","316","Oceania","Micronesia",null,null,null,144.794,13.4443],["GUY","GY","Guyana","328","Americas","South America",79.3553009,16918503597.1223,33.795011115873,-58.1548,6.80461],["HKG","HK","Hong Kong SAR, China","344","Asia","Eastern Asia",95.97781908,380762296025.216,3.150306119635,114.109,22.3964],["HND","HN","Honduras","340","Americas","Central America",58.0685997,34355805527.9795,3.57584760454412,-87.4667,15.1333],["HRV","HR","Croatia","191","Europe","Southern Europe",83.24117599,86328937023.4368,3.84413814547852,15.9614,45.8069],["HTI","HT","Haiti","332","Americas","Caribbean",47.99269867,19572288894.1581,-1.86388420254838,-72.3288,18.5392],["HUN","HU","Hungary","348","Europe","Eastern Europe",91.4500713,213029511028.874,-0.817107370513455,19.0408,47.4984],["IDN","ID","Indonesia","360","Asia","South-eastern Asia",69.20836554,1371166925749.88,5.04883117855516,106.83,-6.19752],["IMN","IM","Isle of Man","833","Europe","Northern Europe",null,7576129932.79381,-2.03524496955581,-4.47928,54.1509],["IND","IN","India","356","Asia","Southern Asia",60.25230026,3511701744072.44,7.32458491438675,77.225,28.6353],["IRL","IE","Ireland","372","Europe","Northern Europe",96.8660965,563116215380.292,-3.30561952349821,-6.26749,53.3441],["IRN","IR","Iran, Islamic Rep.","364","Asia","Southern Asia",83.71050262,457510482317.483,5.33235117216407,51.4447,35.6878],["IRQ","IQ","Iraq","368","Asia","Western Asia",81.80889893,245219621660.65,0.0269054798240234,44.394,33.3302],["ISL","IS","Iceland","352","Europe","Northern Europe",97.94860077,31659466635.073,5.20695714504569,-21.8952,64.1353],["ISR","IL","Israel","376","Asia","Western Asia",87.03842615,513393395491.904,2.06272504731618,35.2035,31.7717],["ITA","IT","Italy","380","Europe","Southern Europe",87.0278292,2315818760544.35,1.00068211894855,12.4823,41.8955],["JAM","JM","Jamaica","388","Americas","Caribbean",89.47304282,21418797832.8216,2.7463613538782,-76.792,17.9927],["JOR","JO","Jordan","400","Asia","Western Asia",92.53443944,56123472112.6761,3.12900102017251,35.9263,31.9497],["JPN","JP","Japan","392","Asia","Eastern Asia",85.00990295,4384854269961.93,0.720785304749811,139.77,35.67],["KAZ","KZ","Kazakhstan","398","Asia","Central Asia",92.87846096,261840101059.923,5.09999999973641,71.4382,51.1879],["KEN","KE","Kenya","404","Africa","Eastern Africa",32.07040024,107500884685.013,5.71999241214208,36.8126,-1.27975],["KGZ","KG","Kyrgyz Republic","417","Asia","Central Asia",91.04440308,15180842369.4894,9.0132928339342,74.6057,42.8851],["KHM","KH","Cambodia","116","Asia","South-eastern Asia",68.92549896,42335646895.7862,5.00733043811898,104.874,11.5556],["KIR","KI","Kiribati","296","Oceania","Micronesia",88,289088751.318395,2.66294465689039,172.979,1.32905],["KNA","KN","St. Kitts and Nevis","659","Americas","Caribbean",76.58950043,1055651851.85185,3.02127526129283,-62.7309,17.3],["KOR","KR","Korea, Rep.","410","Asia","Eastern Asia",97.41597478,1843949565833.44,1.48249535288623,126.957,37.5323],["KWT","KW","Kuwait","414","Asia","Western Asia",99.74731125,165462656226.772,-1.64087799968877,47.9824,29.3721],["LAO","LA","Lao PDR","418","Asia","South-eastern Asia",64.39800262,15843155731.2552,3.74568140158232,102.177,18.5826],["LBN","LB","Lebanon","422","Asia","Western Asia",81.7059021,25938894934.6929,-0.457389567060673,35.5134,33.8872],["LBR","LR","Liberia","430","Africa","Western Africa",31.22410011,4390000000,4.68375688761311,-10.7957,6.30039],["LBY","LY","Libya","434","Africa","Northern Africa",82.10469818,44029950447.58,10.4734634081374,13.1072,32.8578],["LCA","LC","St. Lucia","662","Americas","Caribbean",67.44390106,2441244444.44444,3.9088341142361,-60.9832,14],["LIE","LI","Liechtenstein","438","Europe","Western Europe",98.13230133,8239379403.22096,null,9.52148,47.1411],["LKA","LK","Sri Lanka","144","Asia","Southern Asia",51.2,84080307355.6633,-2.02892966875291,79.8528,6.92148],["LSO","LS","Lesotho","426","Africa","Southern Africa",48.98590088,2129871529.07029,1.67320072950963,27.7167,-29.5208],["LTU","LT","Lithuania","440","Europe","Northern Europe",88.50287484,81677690263.2818,2.94280321022117,25.2799,54.6896],["LUX","LU","Luxembourg","442","Europe","Western Europe",99.34785707,88788881539.3937,0.0994370594039111,6.1296,49.61],["LVA","LV","Latvia","428","Europe","Northern Europe",92.18791291,42682990404.6008,-0.978234742669798,24.1048,56.9465],["MAC","MO","Macao SAR, China","446","Asia","Eastern Asia",89.82640076,45626343262.5732,75.3080607037719,113.55,22.1667],["MAF","MF","St. Martin (French part)","663","Americas","Caribbean",null,null,null,null,null],["MAR","MA","Morocco","504","Africa","Northern Africa",91,146615594534.138,3.78976542868246,-6.8704,33.9905],["MCO","MC","Monaco","492","Europe","Western Europe",98.87049866,10029307153.9217,5.43857029072083,7.41891,43.7325],["MDA","MD","Moldova","498","Europe","Eastern Europe",76.50330353,16711906746.2133,1.18802067937429,28.8497,47.0167],["MDG","MG","Madagascar","450","Africa","Eastern Africa",18.24080086,16036707975.7567,4.23086580696344,45.7167,-20.4667],["MDV","MV","Maldives","462","Asia","Southern Asia",84.55290222,6620045911.58741,5.3122058375193,73.5109,4.1742],["MEX","MX","Mexico","484","Americas","Central America",81.18318755,1794672926259.26,3.12254447578901,-99.1276,19.427],["MHL","MH","Marshall Islands","584","Oceania","Micronesia",64.076,264797200,-5.00470571750255,171.135,7.11046],["MKD","MK","North Macedonia","807","Europe","Southern Europe",88.5,16753556620.117,2.57077450087905,21.4361,42.0024],["MLI","ML","Mali","466","Africa","Western Africa",36.03879929,24777941860.767,4.76394100061314,-7.50034,13.5667],["MLT","MT","Malta","470","Europe","Southern Europe",92.07266941,22633271661.3172,7.1477940939285,14.5189,35.9042],["MMR","MM","Myanmar","104","Asia","South-eastern Asia",null,66757619000,0.958446625192025,95.9562,21.914],["MNE","ME","Montenegro","499","Europe","Southern Europe",88.5515976,7643318276.40347,6.47836283518564,19.2595,42.4602],["MNG","MN","Mongolia","496","Asia","Eastern Asia",83.74320221,20325121393.9074,7.4221127615025,106.937,47.9129],["MNP","MP","Northern Mariana Islands","580","Oceania","Micronesia",null,null,null,145.765,15.1935],["MOZ","MZ","Mozambique","508","Africa","Eastern Africa",19.94560051,20921079532.6094,5.48149036541776,32.5713,-25.9664],["MRT","MR","Mauritania","478","Africa","Western Africa",44.95629883,10706476033.7283,6.80949002457973,-15.9824,18.2367],["MUS","MU","Mauritius","480","Africa","Eastern Africa",79.5,15358396720.8063,4.49756460992108,57.4977,-20.1605],["MWI","MW","Malawi","454","Africa","Eastern Africa",17.98810346,13363669672.9554,1.945752816218,33.7703,-13.9899],["MYS","MY","Malaysia","458","Asia","South-eastern Asia",97.69272633,400235888824.838,3.57872261404412,101.684,3.12433],["NAM","NA","Namibia","516","Africa","Southern Africa",63.69549942,12522012876.5062,4.32498052306025,17.0931,-22.5648],["NCL","NC","New Caledonia","540","Oceania","Melanesia",null,9769167530.35744,2.79999999603682,166.464,-22.2677],["NER","NE","Niger","562","Africa","Western Africa",12.98079967,16949765463.9058,2.63516980401258,2.1073,13.514],["NGA","NG","Nigeria","566","Africa","Western Africa",40.06399918,487387801877.803,3.3159036811381,7.48906,9.05804],["NIC","NI","Nicaragua","558","Americas","Central America",60.30120087,17805838085.3273,4.42745668291484,-86.2734,12.1475],["NLD","NL","Netherlands","528","Europe","Western Europe",97.00680272,1135475867551,-0.598061017580278,4.89095,52.3738],["NOR","NO","Norway","578","Europe","Northern Europe",99.00000258,502197633322.816,0.352695581319765,10.7387,59.9138],["NPL","NP","Nepal","524","Asia","Southern Asia",45.80680084,41049329851.0546,1.98254843461849,85.3157,27.6939],["NRU","NR","Naoero","520","Oceania","Micronesia",83.03970337,161531316.884061,-0.719424460431725,166.920867,-0.5477],["NZL","NZ","New Zealand","554","Oceania","Australia and New Zealand",93.32610321,256372177757.764,1.81389453412019,174.776,-41.2865],["OMN","OM","Oman","512","Asia","Western Asia",95.25170135,106174707932.38,1.41401383200161,58.5874,23.6105],["PAK","PK","Pakistan","586","Asia","Southern Asia",null,336986115220.927,-0.52806800063064,72.8,30.5167],["PAN","PA","Panama","591","Americas","Central America",68.54851592,83816632314.5555,7.17215297460739,-79.5188,8.99427],["PER","PE","Peru","604","Americas","South America",79.48484477,268025009709.319,-0.350699814345759,-77.0465,-12.0931],["PHL","PH","Philippines","608","Asia","South-eastern Asia",77.86699677,437055623742.739,5.51895016471047,121.035,14.5515],["PLW","PW","Palau","585","Oceania","Micronesia",82.91629791,274955156.25,1.24781400252023,134.479,7.34194],["PNG","PG","Papua New Guinea","598","Oceania","Melanesia",18.56130028,30816367066.9594,3.81088622906051,147.194,-9.47357],["POL","PL","Poland","616","Europe","Eastern Europe",86.414744,812451193396.143,0.249610834017872,21.02,52.26],["PRI","PR","Puerto Rico (US)","630","Americas","Caribbean",null,118478754280.882,0.731492105366186,-66,18.23],["PRK","KP","Korea, Dem. People's Rep.","408","Asia","Eastern Asia",null,null,null,125.754,39.0319],["PRT","PT","Portugal","620","Europe","Southern Europe",85.79012676,292323800948.839,3.09997951699459,-9.13552,38.7072],["PRY","PY","Paraguay","600","Americas","South America",78.09481878,43140465595.6662,5.28584584975323,-57.6362,-25.3005],["PSE","PS","West Bank and Gaza","275","Asia","Western Asia",86.63765334,18635100000,-0.97217780620403,null,null],["PYF","PF","French Polynesia","258","Oceania","Polynesia",null,6137447782.87066,2.77284077155413,-149.57,-17.535],["QAT","QA","Qatar","634","Asia","Western Asia",98.15229797,218818470621.767,1.48460528322015,51.5082,25.2948],["ROU","RO","Romania","642","Europe","Eastern Europe",89.20335498,347148064816.249,2.48128767678118,26.0979,44.4479],["RUS","RU","Russian Federation","643","Europe","Eastern Europe",92.24496346,2046284838151.07,4.06661395806249,37.6176,55.7558],["RWA","RW","Rwanda","646","Africa","Eastern Africa",28.80579948,14806501437.282,8.55964292914153,30.0587,-1.95325],["SAU","SA","Saudi Arabia","682","Asia","Western Asia",100,1218584800000,0.542592439393161,46.6977,24.6748],["SDN","SD","Sudan","729","Africa","Northern Africa",null,39898289820.7951,-29.4332718325149,32.5363,15.5932],["SEN","SN","Senegal","686","Africa","Western Africa",59.18740082,35107525556.6239,3.74234301409292,-17.4734,14.7247],["SGP","SG","Singapore","702","Asia","South-eastern Asia",94.28518987,511181761243.76,1.45026775889565,103.85,1.28941],["SLB","SB","Solomon Islands","090","Oceania","Melanesia",28.67239952,1506124566.40404,2.84111851154807,159.949,-9.42676],["SLE","SL","Sierra Leone","694","Africa","Western Africa",23.71360016,6415852766.09227,5.7100218981806,-13.2134,8.4821],["SLV","SV","El Salvador","222","Americas","Central America",62.61989975,33565430000,3.35508701472558,-89.2073,13.7034],["SMR","SM","San Marino","674","Europe","Southern Europe",97.33640289,2027243193.5116,0.401932371532837,12.4486,43.9322],["SOM","SO","Somalia, Fed. Rep.","706","Africa","Eastern Africa",26.12010002,11317000000,4.17435200465974,45.3254,2.07515],["SRB","RS","Serbia","688","Europe","Southern Europe",85.35746686,81350770329.5782,3.74268562346623,20.4656,44.8024],["SSD","SS","South Sudan","728","Africa","Eastern Africa",null,null,null,31.6,4.85],["STP","ST","Sao Tome and Principe","678","Africa","Middle Africa",58.70130157,690456806.696406,0.372252775001456,6.6071,0.20618],["SUR","SR","Suriname","740","Americas","South America",87.4,3473699517.47435,2.41659215006946,-55.1679,5.8232],["SVK","SK","Slovak Republic","703","Europe","Eastern Europe",87.2131343,133578518423.544,2.11263633214959,17.1073,48.1484],["SVN","SI","Slovenia","705","Europe","Southern Europe",90.37794678,69329720396.0718,2.62923158435369,14.5044,46.0546],["SWE","SE","Sweden","752","Europe","Northern Europe",95.70327461,578990915246.07,-0.204061304891439,18.0645,59.3327],["SWZ","SZ","Eswatini","748","Africa","Southern Africa",61.33330154,4620455464.71386,3.53842520149981,31.4659,-26.5225],["SXM","SX","Sint Maarten (Dutch part)","534","Americas","Caribbean",null,1686525977.65363,3.79999769985537,null,null],["SYC","SC","Seychelles","690","Africa","Eastern Africa",86.001297,2171547935.38159,5.17980996672414,55.4466,-4.6309],["SYR","SY","Syrian Arab Republic","760","Asia","Western Asia",null,null,null,36.3119,33.5146],["TCA","TC","Turks and Caicos Islands","796","Americas","Caribbean",null,1638653000,13.7311481139228,-71.141389,21.4602778],["TCD","TD","Chad","148","Africa","Middle Africa",12.03590012,18352937976.2179,3.99861309461539,15.0445,12.1048],["TGO","TG","Togo","768","Africa","Western Africa",37.57020187,9723300576.72675,6.19762969378132,1.2255,6.1228],["THA","TH","Thailand","764","Asia","South-eastern Asia",89.53525238,517013369475.121,2.24883437970568,100.521,13.7308],["TJK","TJ","Tajikistan","762","Asia","Central Asia",54.41550064,12244169292.7998,8.29999921651935,68.7864,38.5878],["TKM","TM","Turkmenistan","795","Asia","Central Asia",null,39020211239.6728,6.31879850268643,58.3794,37.9509],["TLS","TL","Timor-Leste","626","Asia","South-eastern Asia",null,2092023800,-17.9443295487925,125.567,-8.56667],["TON","TO","Tonga","776","Oceania","Polynesia",64.13140106,594173694.426805,3.36948950924267,-175.216,-21.136],["TTO","TT","Trinidad and Tobago","780","Americas","Caribbean",81.9681015,25153518686.0559,1.44418538237107,-61.4789,10.6596],["TUN","TN","Tunisia","788","Africa","Northern Africa",null,48224580326.8144,0.184015548469745,10.21,36.7899],["TUR","TR","Turkiye","792","Asia","Western Asia",85.96074155,1141242864657.45,5.04512369812289,32.3606,39.7153],["TUV","TV","Tuvalu","798","Oceania","Polynesia",null,58464341.0703359,0,179.089567,-8.6314877],["TZA","TZ","Tanzania","834","Africa","Eastern Africa",28.43190002,84235746424.7209,5.29976203887783,35.7382,-6.17486],["UGA","UG","Uganda","800","Africa","Eastern Africa",9.286999702,48768955863.3175,5.33697295511469,32.5729,0.314269],["UKR","UA","Ukraine","804","Europe","Eastern Europe",81.58059692,181221517868.744,5.53473354963334,30.5038,50.4536],["URY","UY","Uruguay","858","Americas","South America",90.92590332,79208725899.5531,0.761749241321681,-56.0675,-34.8941],["USA","US","United States","840","Americas","Northern America",93.52559662,27811517000000,2.93436322440155,-77.032,38.8895],["UZB","UZ","Uzbekistan","860","Asia","Central Asia",89.01361047,122198215234.656,6.42093912361554,69.269,41.3052],["VCT","VC","St. Vincent and the Grenadines","670","Americas","Caribbean",75.53679657,1046966666.66667,4.512700120643,-61.2653,13.2035],["VEN","VE","Venezuela, RB","862","Americas","South America",76.33190155,102377501185.925,4.02298850574712,-69.8371,9.08165],["VGB","VG","British Virgin Islands","092","Americas","Caribbean",null,null,null,-64.623056,18.431389],["VIR","VI","Virgin Islands (U.S.)","850","Americas","Caribbean",null,null,null,-64.8963,18.3358],["VNM","VN","Viet Nam","704","Asia","South-eastern Asia",78.08,433805036898.465,4.97865959483225,105.825,21.0069],["VUT","VU","Vanuatu","548","Oceania","Melanesia",null,1188137265.19047,5.82973013269719,168.321,-17.7404],["WSM","WS","Samoa","882","Oceania","Polynesia",null,1044909500.02527,15.233606465518,-171.752,-13.8314],["XKX","XK","Kosovo","","Other","Other",null,10466753839.9923,4.06762701436438,20.926,42.565],["YEM","YE","Yemen, Rep.","887","Asia","Western Asia",null,null,null,44.2075,15.352],["ZAF","ZA","South Africa","710","Africa","Southern Africa",78.33670044,398980959812.781,0.604036850819398,28.1871,-25.746],["ZMB","ZM","Zambia","894","Africa","Eastern Africa",null,27577956471.244,5.36794285493059,28.2937,-15.3982],["ZWE","ZW","Zimbabwe","716","Africa","Eastern Africa",38.67480087,35871781303.429,5.35086879098343,31.0672,-17.8312]], texts=[["Language","Indicator","Region","World","Internet use · %","GDP · US$ billions","Real GDP growth · %","Search by name or code","Economy","Compare","Remove","Add","Choose up to five. Remove one to add another.","Higher to lower","Lower to higher","No data","Previous","Next","Page","All economies","Percentage points","US$ billion","Map selection","World Bank reference points","World Bank · 2023","Other reporting units","Select an economy","No results","Map data available","Selected","Clear","Natural Earth · World Atlas 2.0.2","Change selection","Below","or more"],["Sprache","Indikator","Region","Welt","Internetnutzung · %","BIP · Mrd. US-Dollar","Reales BIP-Wachstum · %","Name oder Code suchen","Volkswirtschaft","Vergleich","Entfernen","Hinzufügen","Maximal fünf. Entfernen Sie einen Eintrag, um einen anderen hinzuzufügen.","Absteigend","Aufsteigend","Keine Daten","Zurück","Weiter","Seite","Alle Volkswirtschaften","Prozentpunkte","Mrd. US-Dollar","Kartenauswahl","Referenzpunkte der Weltbank","Weltbank · 2023","Sonstige Berichtseinheiten","Volkswirtschaft auswählen","Keine Treffer","Mit Daten","Auswahl","Leeren","Natural Earth · World Atlas 2.0.2","Auswahl ändern","Unter","oder mehr"],["Idioma","Indicador","Región","Mundo","Uso de internet · %","PIB · miles de millones de USD","Crecimiento real del PIB · %","Buscar por nombre o código","Economía","Comparar","Quitar","Añadir","Máximo cinco. Quita una economía para añadir otra.","De mayor a menor","De menor a mayor","Sin datos","Anterior","Siguiente","Página","Todas las economías","Puntos porcentuales","Miles de millones de USD","Selección del mapa","Puntos de referencia del Banco Mundial","Banco Mundial · 2023","Otras unidades estadísticas","Selecciona una economía","Sin resultados","Con datos","Selección","Vaciar","Natural Earth · World Atlas 2.0.2","Cambiar selección","Menos de","o más"]], langs=["en","de","es"]
+const all=new Map(rows.map(d=>[d[0],d])), byNum=new Map(rows.filter(d=>d[3]).map(d=>[d[3],d]))
+const regions=["001","002","142","150","003","005","009","013","029","143","other"]
+const group={"002":"Africa","142":"Asia","150":"Europe","005":"South America","009":"Oceania","013":"Central America","029":"Caribbean","143":"Central Asia","other":"Other"}
+const match=(d,k)=>k==="001"|| (k==="003"?d[4]==="Americas"&&d[5]!=="South America":d[4]===group[k]||d[5]===group[k])
+let lang,txt,fmt,names,places,view,world,plot,geoLayer,selected,metric,region,asc,pg,focus
+const defaultSelection=["DEU","ESP","CHE","NLD","USA"]
+const el=(tag,content,cls)=>{let a=document.createElement(tag);if(content!=null)a.textContent=content;if(cls)a.className=cls;return a}
+const set=(id,str)=>$(id).textContent=str
+const options=(id,items,val)=>{let x=$(id);x.replaceChildren(...items.map(([a,b])=>new Option(b,a)));x.value=val}
+const name=d=>names.get(d[0])
+const num=(d,i=metric)=>d[i+6]===null?null:d[i+6]/(i===1?1e9:1)
+const display=(d,i=metric)=>num(d,i)===null?"—":fmt.format(num(d,i))+(i===1?"":"%")
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+function save(){
+
+}
+function restore(s={}){
+s=s||{}
+lang=langs.includes(s.lang)?s.lang:"en";metric=[0,1,2].includes(s.metric)?s.metric:0
+region=regions.includes(s.region)?s.region:"001";asc=s.asc===true;pg=0
+focus=all.has(s.focus)?s.focus:"DEU"
+selected=Array.isArray(s.selected)?[...new Set(s.selected.filter(k=>all.has(k)))].slice(0,5):defaultSelection.slice()
+$("term").value="";localize()
+}
+function localize(){
+document.documentElement.lang=lang; R.lang=lang; const words=[["Compare internet use, economic output and real growth across 217 economies in 2023. Pick a place on the map or search by name.","Data notes","Internet use covers 180 economies and each GDP measure covers 204. A dash means no data. GDP measures output in current US dollars, not income per person. Growth is adjusted for price changes. Comparisons use unrounded values. This snapshot was checked on 24 December 2026. No live updates.","World Bank aggregates are excluded. Northern America, Central America and the Caribbean form North America. Two reporting units have no exact M49 match. Small territories may appear only in the table. The map uses jsDelivr for geographic boundaries and chart libraries. If unavailable, points use World Bank locations. No analytics or cookies are added by this page."],["Vergleichen Sie Internetnutzung, Wirtschaftsleistung und reales Wachstum in 217 Volkswirtschaften im Jahr 2023. Wählen Sie einen Ort auf der Karte oder suchen Sie nach Namen.","Hinweise zu den Daten","Zur Internetnutzung liegen 180 Werte vor, zum BIP und zum Wachstum jeweils 204. Ein Strich bedeutet, dass Daten fehlen. Das BIP misst die Wirtschaftsleistung in laufenden US-Dollar. Das Wachstum ist preisbereinigt. Differenzen basieren auf ungerundeten Werten. Datenstand geprüft am 24. Dezember 2026. Keine automatische Aktualisierung.","Aggregate der Weltbank sind ausgeschlossen. Nordamerika umfasst auch Zentralamerika und die Karibik. Zwei Einheiten haben keine genaue M49-Zuordnung. Kleine Gebiete sind teils nur in der Tabelle sichtbar. Die Karte lädt Grenzen und Bibliotheken über jsDelivr. Bei Ausfall erscheinen Referenzpunkte der Weltbank. Diese Seite verwendet keine eigenen Cookies oder Analysedienste."],["Compara uso de internet, producción y crecimiento real en 217 economías en 2023. Selecciona un lugar en el mapa o búscalo por nombre.","Notas sobre los datos","Hay 180 valores de uso de internet y 204 para cada medida del PIB. Un guion indica que falta el dato. El PIB mide la producción en dólares corrientes. El crecimiento se ajusta por cambios de precios. Las diferencias se calculan antes del redondeo. Datos comprobados el 24 de diciembre de 2026, sin actualización automática.","Se excluyen los agregados del Banco Mundial. Norteamérica incluye Centroamérica y el Caribe. Dos unidades carecen de equivalencia M49 exacta. Algunos territorios solo aparecen en la tabla. El mapa carga límites y bibliotecas desde jsDelivr. Si falla, se muestran puntos del Banco Mundial. Esta página no añade cookies ni analítica."]][langs.indexOf(lang)]; ["lead","notes","method","disclosure"].forEach((k,i)=>document.getElementById(k).textContent=words[i]);$("lang").value=lang;txt=texts[langs.indexOf(lang)]
+fmt=new Intl.NumberFormat(lang,{maximumFractionDigits:2})
+const dn=new Intl.DisplayNames(lang,{type:"region",fallback:"none"})
+names=new Map(rows.map(d=>[d[0],d[0]==="CHI"?["Channel Islands","Kanalinseln","Islas del Canal"][langs.indexOf(lang)]:dn.of(d[1])||d[2]]))
+for(let [id,i] of Object.entries({edition:24,ll:0,il:1,rl:2,sl:7,pl:26,compare:9,clear:30,prev:16,next:17,tablehead:19,econ:8}))set(id,txt[i])
+options("metric",[0,1,2].map(i=>[i,txt[4+i]]),metric)
+options("region",regions.map(k=>[k,k==="other"?txt[25]:k==="001"?txt[3]:dn.of(k)||group[k]||"North America"]),region)
+update()
+}
+function filter(){
+const q=norm($("term").value.trim())
+places=view.filter(d=>norm([name(d),d[0],d[1],d[2]].join(" ")).includes(q)).sort((a,b)=>name(a).localeCompare(name(b),lang))
+options("place",[["",places.length?txt[26]:txt[27]],...places.map(d=>[d[0],name(d)])],places.some(d=>d[0]===focus)?focus:"")
+if(places.length===1)focus=places[0][0],$("place").value=focus
+table();detail()
+}
+function choose(k){
+if(!all.has(k))return
+focus=k;$("term").value="";pg=0;filter();map();save()
+}
+function detail(){
+const d=all.get(focus),has=selected.includes(focus)
+set("focus",name(d)+" · "+display(d))
+set("detail", [0,1,2].filter(i=>i!==metric).map(i=>txt[4+i]+"  "+display(d,i)).join("    /    "))
+set("pin",has?txt[10]:txt[11]);$("pin").disabled=!has&&selected.length>=5
+set("limit",selected.length===5?txt[12]:txt[29]+" · "+selected.length+" / 5")
+}
+function rank(data,reverse=false){
+return data.slice().sort((a,b)=>num(a)===null?num(b)===null?name(a).localeCompare(name(b),lang):1:num(b)===null?-1:(num(b)-num(a))*(reverse?-1:1)||name(a).localeCompare(name(b),lang))
+}
+function compare(){
+let list=rank(selected.map(k=>all.get(k))), valid=list.filter(d=>num(d)!==null)
+let lo=Math.min(0,...valid.map(d=>num(d))),hi=Math.max(metric===0?100:0,...valid.map(d=>num(d))),span=hi-lo||1
+$("bars").replaceChildren();$("clear").disabled=!list.length
+set("compare",txt[9]+" · "+txt[4+metric])
+for(const d of list){
+let box=el("div",null,"statrow"),left=el("div"),title=el("div",name(d)+"   "+display(d),"label tabular-nums")
+left.append(title)
+if(num(d)!==null){
+const bar=el("div",null,"bar"),ink=el("i");bar.setAttribute("aria-hidden","true")
+ink.style.left=100*(Math.min(0,num(d))-lo)/span+"%";ink.style.width=100*Math.abs(num(d))/span+"%"
+ink.style.background=num(d)<0?"var(--orange)":"var(--blue)";bar.append(ink);left.append(bar)
+}
+const b=el("button","×","btn btn-ghost");b.setAttribute("aria-label",txt[10]+" "+name(d))
+b.onclick=()=>{selected=selected.filter(k=>k!==d[0]);compare();detail();save()}
+box.append(left,b);$("bars").append(box)
+}
+set("diff",valid.length<2?"":name(valid[0])+" − "+name(valid.at(-1))+" = "+fmt.format(num(valid[0])-num(valid.at(-1)))+" "+txt[metric===1?21:20].toLocaleLowerCase(lang))
+}
+function table(){
+const list=rank(places,asc),pages=Math.ceil(list.length/8);pg=Math.max(0,Math.min(pg,pages-1))
+$("results").replaceChildren();set("sort",txt[asc?14:13]);set("value",txt[4+metric])
+for(let d of list.slice(pg*8,pg*8+8)){
+let tr=el("tr"),td=el("td"),b=el("button",name(d),"btn btn-ghost")
+b.onclick=()=>choose(d[0]);td.append(b);tr.append(td,el("td",display(d), "text-end"));$("results").append(tr)
+}
+set("pages",list.length?txt[18]+" "+(pg+1)+" / "+pages+" · "+list.length:txt[27])
+$("prev").disabled=pg===0;$("next").disabled=pg+1>=pages
+}
+function map(){
+const host=$("geo"), width=Math.max(280,Math.floor(host.clientWidth||620)),height=Math.round(width*.53)
+const breaks=[[25,50,75,90],[10,50,250,1000],[-2,0,2,5]][metric]
+const inks=metric===2?["var(--orange)","color-mix(in srgb,var(--orange) 55%,var(--background))","color-mix(in srgb,var(--blue) 35%,var(--background))","var(--blue)","color-mix(in srgb,var(--blue) 60%,var(--foreground))"]:[22,42,66,100,120].map(t=>t>100?"color-mix(in srgb,var(--blue) 57%,var(--foreground))":"color-mix(in srgb,var(--blue) "+t+"%,var(--background))")
+const missing="color-mix(in srgb,var(--foreground) 13%,var(--background))"
+const color=d=>!d||!match(d,region)||num(d)===null?missing:inks[breaks.filter(x=>num(d)>=x).length]
+const tip=d=>name(d)+" · "+display(d)
+$("scale").replaceChildren()
+for(let j=0;j<=5;j++){
+const p=el("span"),sw=el("i");sw.style.background=j===5?missing:inks[j]
+p.append(sw,document.createTextNode(j===5?"— "+txt[15]:j===0?"< "+fmt.format(breaks[0]):j===4?"≥ "+fmt.format(breaks[3]):fmt.format(breaks[j-1])+" – <"+fmt.format(breaks[j])));$("scale").append(p)
+}
+const features=world||[]
+let drawn=false
+if(plot&&features.length)try{
+const item=f=>byNum.get(f.id)
+const svg=plot.plot({width,height,margin:4,projection:"equal-earth",style:{background:"transparent"},color:{type:"identity"},marks:[
+plot.geo(features,{ariaLabel:"World economies",fill:f=>color(item(f)),stroke:"var(--background)",strokeWidth:.55,title:f=>item(f)?tip(item(f)):f.properties.name}),
+plot.geo(features.filter(f=>item(f)?.[0]===focus),{stroke:"var(--foreground)",strokeWidth:1.6,fill:"none",pointerEvents:"none"})
+]})
+let paths=svg.querySelectorAll('g[aria-label="World economies"] path')
+if(paths.length>=features.length){
+features.forEach((f,i)=>{const a=item(f),p=paths[i];if(a&&match(a,region)){p.dataset.iso=a[0];p.setAttribute("class","cursor-interaction");p.onclick=()=>choose(a[0])}})
+host.replaceChildren(svg);drawn=true
+}
+}catch{}
+if(!drawn){
+const make=(tag,attrs)=>{let n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(let k in attrs)n.setAttribute(k,attrs[k]);return n}
+let svg=make("svg",{width,height,viewBox:"0 0 "+width+" "+height})
+for(let j=1;j<12;j++)svg.append(make("line",{x1:width*j/12,x2:width*j/12,y1:0,y2:height,stroke:"var(--border)"}))
+for(let j=1;j<6;j++)svg.append(make("line",{x1:0,x2:width,y1:height*j/6,y2:height*j/6,stroke:"var(--border)"}))
+for(let d of rows.slice().sort((a,b)=>Number(a[0]===focus)-Number(b[0]===focus))){
+if(d[9]===null||d[10]===null)continue
+let pt=make("circle",{cx:width*(d[9]+180)/360,cy:height*(90-d[10])/180,r:d[0]===focus?6:width<440?2.8:4,fill:color(d),stroke:d[0]===focus?"var(--foreground)":"var(--background)","stroke-width":d[0]===focus?2:.6})
+let title=make("title",{});title.textContent=tip(d);pt.append(title);if(match(d,region)){pt.onclick=()=>choose(d[0]);pt.setAttribute("class","cursor-interaction")}svg.append(pt)
+}
+host.replaceChildren(svg)
+}
+set("source",(drawn?txt[31]:txt[23])+" · "+txt[28]+" "+view.filter(d=>num(d)!==null).length+" / "+view.length+" · "+txt[4+metric])
+host.setAttribute("aria-label",txt[4+metric]+" · 2023");host.setAttribute("role","img")
+}
+function update(){
+view=rows.filter(d=>match(d,region))
+if(!view.some(d=>d[0]===focus))focus=view[0][0]
+pg=0;filter();map();compare()
+}
+$("lang").onchange=e=>{lang=e.target.value;localize();save()}
+$("metric").onchange=e=>{metric=Number(e.target.value);update();save()}
+$("region").onchange=e=>{region=e.target.value;$("term").value="";update();save()}
+$("term").oninput=()=>{pg=0;filter();map()}
+$("place").onchange=e=>choose(e.target.value)
+$("sort").onclick=()=>{asc=!asc;pg=0;table();save()}
+$("prev").onclick=()=>{pg--;table()}
+$("next").onclick=()=>{pg++;table()}
+$("clear").onclick=()=>{selected=[];compare();detail();save()}
+$("pin").onclick=()=>{if(selected.includes(focus))selected=selected.filter(k=>k!==focus);else if(selected.length<5)selected.push(focus);compare();detail();save()}
+window.addEventListener("DOMContentLoaded",()=>{restore()})
+let previous=0
+new ResizeObserver(entries=>{let w=entries[0].contentRect.width;if(view&&w!==previous){previous=w;map()}}).observe($("geo"))
+Promise.all([
+ import("https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.17/+esm"),
+ import("https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm"),
+ fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json",{credentials:"omit",signal:AbortSignal.timeout(10000)}).then(async r=>{if(!r.ok)throw Error();const a=await r.json();if(a.type!=="Topology"||!Array.isArray(a.objects?.countries?.geometries)||!a.objects.countries.geometries.length)throw Error();return {default:a}})
+]).then(([Plot,topo,{default:atlas}])=>{
+world=topo.feature(atlas,atlas.objects.countries).features
+plot=Plot;if(view)map()
+}).catch(()=>{})
+})()
+</script></main>
+<h2 id="notes">Data notes</h2>
+<p id="method"></p>
+<p>World Bank · World Development Indicators · 2023<br>
+<a href="https://data.worldbank.org/indicator/IT.NET.USER.ZS">IT.NET.USER.ZS</a> ·
+<a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.CD">NY.GDP.MKTP.CD</a> ·
+<a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG">NY.GDP.MKTP.KD.ZG</a> · <a href="https://unstats.un.org/unsd/methodology/m49/overview/">UN M49</a></p>
+<p id="disclosure"></p>
+<footer><span>© Doncho Panayotov</span><a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a><a href="https://github.com/topojson/world-atlas">World Atlas 2.0.2</a><a href="privacy.html">Privacy</a></footer>
+</body></html>
