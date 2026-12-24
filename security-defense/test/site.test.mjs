@@ -75,3 +75,18 @@ test('search fallback omits form values and all public pages link to privacy inf
     assert.ok(html.includes('href="' + (path.includes('/') ? '../' : '') + 'privacy.html"'), path);
   }
 });
+
+test('explorer preserves the published 2023 coverage and signed growth values', () => {
+  const page = readFileSync(resolve(root, 'global-explorer.html'), 'utf8');
+  const snapshot = page.match(/const rows=(\[.*?\]), texts=/);
+  assert.ok(snapshot, 'Expected the embedded World Bank snapshot');
+  const economies = JSON.parse(snapshot[1]);
+  assert.equal(economies.length, 217);
+  assert.equal(new Set(economies.map(row => row[0])).size, 217);
+  assert.deepEqual([6, 7, 8].map(column =>
+    economies.filter(row => Number.isFinite(row[column])).length
+  ), [180, 204, 204]);
+  assert.equal(economies.filter(row => row.slice(6, 9).every(Number.isFinite)).length, 178);
+  assert.ok(economies.find(row => row[0] === 'DEU')[8] < 0);
+  assert.ok(economies.every(row => row[6] === null || (row[6] >= 0 && row[6] <= 100)));
+});
