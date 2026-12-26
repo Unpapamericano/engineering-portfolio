@@ -1,6 +1,7 @@
 import { spawnSync } from "bun";
 
 const checks = [
+  ["python3", "tools/publish.py", "--check"],
   [process.execPath, "test", "./prompt-safety/test.mjs", "./projects/services.test.mjs", "./security-defense/test"],
   ["go", "test", "tools/sitemap.go", "tools/sitemap_test.go"],
   ["go", "run", "tools/sitemap.go"],

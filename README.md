@@ -33,3 +33,9 @@ From the repository root, run `bun tools/verify.mjs` with Go on PATH. Tested wit
 The command runs the service planner, prompt safety and defensive security suites, tests the sitemap validator, then checks every HTML file directly in the repository root, `projects/`, and `prompt-safety/` against sitemap.xml. It stops on failure. The check compares exact filenames even on Windows, rejects duplicate destinations and checks the published URL prefix. It makes no HTTP requests.
 
 To run just the JavaScript checks with Node, use `node --test projects/services.test.mjs prompt-safety/test.mjs security-defense/test/core.test.mjs security-defense/test/site.test.mjs`. To inspect the sitemap separately, use `go run tools/sitemap.go`.
+
+## Publishing and discovery
+
+Run `python atlas/build.py` after editing the atlas. This also runs `python tools/publish.py`, which rebuilds the HTML tables from the cohort CSV and the explorer’s embedded World Bank snapshot. Edit each page’s title and description outside the generated discovery block. The publisher uses them to generate canonical URLs, Open Graph tags, linked data and the sitemap.
+
+Run `python tools/publish.py --check` to check the published files without changing them. The check uses the Python 3.10+ standard library. Run `bun tools/verify.mjs` for the site tests, including the independent Go sitemap check. See [retail analysis](retail/) for the SQL tests and data attribution.

@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inference Fieldnotes | Qwen and local AI projects by Doncho Panayotov</title>
 <meta name="description" content="Follow Qwen from task routing to local generation. Explore how the data agent, Job Intelligence and research prototypes use model interfaces.">
-<link rel="canonical" href="https://unpapamericano.github.io/engineering-portfolio/projects/inference-fieldnotes.html">
+
 <meta property="og:image" content="https://unpapamericano.github.io/engineering-portfolio/assets/inference-fieldnotes/threaded-machines.png">
 <link rel="stylesheet" href="atlas.css"><link rel="icon" href="../favicon.svg">
 <style>
@@ -11,12 +11,22 @@
 .fieldnotes section {border-top:1px solid #d6c6c7;margin-top:2rem;padding-top:1rem}
 .fieldnotes h2 {display:flex;align-items:center;gap:.65rem;font-size:clamp(1.6rem,4vw,2.4rem)}
 .fieldnotes .schematic {max-width:32rem} .fieldnotes .contents {display:flex;flex-wrap:wrap;gap:1rem}
-</style></head><body>
+</style>
+<!-- discovery -->
+<link rel="canonical" href="https://unpapamericano.github.io/engineering-portfolio/projects/inference-fieldnotes.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://unpapamericano.github.io/engineering-portfolio/projects/inference-fieldnotes.html">
+<meta property="og:title" content="Inference Fieldnotes | Qwen and local AI projects by Doncho Panayotov">
+<meta property="og:description" content="Follow Qwen from task routing to local generation. Explore how the data agent, Job Intelligence and research prototypes use model interfaces.">
+<meta property="og:site_name" content="Doncho Panayotov | Engineering Portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://unpapamericano.github.io/engineering-portfolio/#person","name":"Doncho Panayotov","url":"https://unpapamericano.github.io/engineering-portfolio/","sameAs":["https://github.com/Unpapamericano"]},{"@type":"WebSite","@id":"https://unpapamericano.github.io/engineering-portfolio/#website","name":"Doncho Panayotov | Engineering Portfolio","url":"https://unpapamericano.github.io/engineering-portfolio/","inLanguage":"en","author":{"@id":"https://unpapamericano.github.io/engineering-portfolio/#person"}},{"@type":"WebPage","@id":"https://unpapamericano.github.io/engineering-portfolio/projects/inference-fieldnotes.html#page","url":"https://unpapamericano.github.io/engineering-portfolio/projects/inference-fieldnotes.html","name":"Inference Fieldnotes | Qwen and local AI projects by Doncho Panayotov","description":"Follow Qwen from task routing to local generation. Explore how the data agent, Job Intelligence and research prototypes use model interfaces.","inLanguage":"en","author":{"@id":"https://unpapamericano.github.io/engineering-portfolio/#person"},"isPartOf":{"@id":"https://unpapamericano.github.io/engineering-portfolio/#website"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Portfolio","item":"https://unpapamericano.github.io/engineering-portfolio/"},{"@type":"ListItem","position":2,"name":"Project atlas","item":"https://unpapamericano.github.io/engineering-portfolio/projects/"},{"@type":"ListItem","position":3,"name":"Inference Fieldnotes","item":"https://unpapamericano.github.io/engineering-portfolio/projects/inference-fieldnotes.html"}]}},{"@type":"Article","headline":"Inference Fieldnotes","author":{"@id":"https://unpapamericano.github.io/engineering-portfolio/#person"},"mainEntityOfPage":{"@id":"https://unpapamericano.github.io/engineering-portfolio/projects/inference-fieldnotes.html#page"},"description":"Follow Qwen from task routing to local generation. Explore how the data agent, Job Intelligence and research prototypes use model interfaces.","inLanguage":"en"}]}</script>
+<!-- /discovery --></head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><nav aria-label="Main navigation"><a href="../index.html">Engineering portfolio</a><a href="index.html">Project atlas</a><a href="model-strategy.html">Model strategy</a></nav></header>
 <main id="content" class="fieldnotes"><h1>Inference Fieldnotes</h1>
 <p class="lead">How does a task find its model? These notes follow local AI projects through three decisions: choose a model, send the request and check what came back.</p>
-<figure><img src="../assets/inference-fieldnotes/threaded-machines.png" alt="A wooden switch, interlocking brass plates and a folded glass lens joined by a single thread." width="1774" height="887"><figcaption>Three instruments for routing, exchange and inspection. An editorial illustration created for this collection.</figcaption></figure>
+<figure><img src="../assets/inference-fieldnotes/threaded-machines.png" alt="A wooden switch, interlocking brass plates and a folded glass lens joined by a single thread." decoding="async" fetchpriority="high" width="1774" height="887"><figcaption>Three instruments for routing, exchange and inspection. An editorial illustration created for this collection.</figcaption></figure>
 <div class="contents"><a href="#antigravity-and-junie">Antigravity and Junie</a><a href="#route">Task routing</a><a href="#exchange">Application clients</a><a href="#lens">Research prototypes</a></div>
 <section id="antigravity-and-junie">
 <h2>Building with Antigravity and Junie</h2>

@@ -51,7 +51,7 @@ func validate(data []byte, pages map[string]bool) error {
 
 func main() {
 	pages := make(map[string]bool)
-	for _, dir := range []string{"", "projects/", "prompt-safety/"} {
+	for _, dir := range []string{"", "projects/", "prompt-safety/", "retail/"} {
 		entries, err := os.ReadDir("./" + dir)
 		if err != nil {
 			log.Fatal(err)
