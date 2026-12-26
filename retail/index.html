@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who buys again within 90 days? | Doncho Panayotov</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ee;color:#122d31;font:17px/1.5 system-ui,sans-serif}
+main{width:min(930px,91%);margin:2rem auto 5rem}
+nav,.controls,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#00685f;text-underline-offset:4px}
+nav,small{font:600 .78rem/1.5 monospace;letter-spacing:.04em}
+h1{font-size:clamp(2.4rem,6vw,4.7rem);line-height:1.04;letter-spacing:-.055em;max-width:780px;margin:.65em 0 .4em}
+p{max-width:74ch}
+.stats{background:#12373c;color:white;border-radius:16px;padding:24px;margin-top:30px}
+.stats strong{display:block;color:#a6f2d5;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em}
+.stats div{font-size:.92rem}
+label{cursor:pointer;padding:9px 0}
+input{accent-color:#00766b;width:18px;height:18px;vertical-align:middle}
+.controls{margin:26px 0 10px}
+h2{font-size:1.3rem;letter-spacing:-.03em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(.78rem,2vw,1rem)}
+td,th{padding:7px 3px;text-align:right;border-bottom:1px solid #d5dad3}
+th:first-child{text-align:left}
+.track{width:42%}
+.track span{background:#00796b;display:block;height:12px;border-radius:0 6px 6px 0}
+tbody tr:hover{background:#e2eee8}
+@media(max-width:550px){.track{width:22%}.stats{padding:15px}.stats div{font-size:.8rem} .stats strong{font-size:1.65rem}}
+</style>
+<main>
+<nav><a href="../index.html">← Doncho Panayotov</a><span>RETAIL ANALYTICS / 01</span></nav>
+<h1>Who buys again within 90 days?</h1>
+<p>One UK retailer recorded over a million invoice lines. A growth team wants a baseline for repeat purchases. The answer depends on how much customer history we can see.</p>
+<section class="stats" aria-live="polite" aria-label="Cohort totals">
+<div><strong id="rate">46.9%</strong>Repeat rate</div>
+<div><strong id="repeat">2,462</strong>Repeat buyers</div>
+<div><strong id="base">5,249</strong>Eligible buyers</div>
+</section>
+<label><input id="omit" type="checkbox"> Exclude December 2009, the first month on record</label>
+<p><b>Before setting a target</b> · Excluding the opening month lowers the rate by 3.2 percentage points. Some December buyers may have been regulars before the records began. Ask for earlier order history before using this as a new-customer benchmark.</p>
+<div class="controls"><h2>First observed purchase</h2><a href="cohorts.csv" download>Download counts ↓</a></div>
+<table aria-label="Repeat purchases by first observed month">
+<thead><tr><th>Month</th><th>Eligible</th><th>Repeat</th><th class="track">0–100%</th><th>Rate</th></tr></thead>
+<tbody></tbody></table>
+<h2>How to read the figures</h2>
+<p>Each identified buyer enters once. A later invoice within 90 days counts as a repeat. Only full months with enough follow-up qualify. The bars use a fixed scale. Small cohorts can swing sharply, so compare counts alongside rates.</p>
+<p>The two source sheets share 1,088 invoice numbers. Grouping by customer and invoice prevents overlapping lines from creating extra orders. We exclude 243,007 rows without a customer ID. Anonymous buyers could have different habits.</p>
+<p>These figures describe purchases, including wholesale activity. They cannot establish campaign impact or revenue after refunds.</p>
+<p>Source · Daqing Chen, <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">Online Retail II</a>, UCI, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Aggregated from December 2009 to December 2011.</p>
+<a href="https://github.com/Unpapamericano/engineering-portfolio/tree/main/retail">Inspect SQL, tests and methodology ↗</a>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const format = n => n.toLocaleString('en-US');
+const percent = (n, d) => (100*n/d).toFixed(1)+'%';
+function render(rows) {
+  const active = byId('omit').checked ? rows.slice(1) : rows;
+  let total = 0, repeats = 0;
+  document.querySelector('tbody').replaceChildren();
+  for (const [month, n, r] of active) {
+    total += n;
+    repeats += r;
+    const row = document.querySelector('tbody').insertRow();
+    const label = document.createElement('th');
+    label.scope = 'row';
+    label.textContent = month.slice(0,7);
+    row.append(label);
+    row.insertCell().textContent = n;
+    row.insertCell().textContent = r;
+    const cell = row.insertCell();
+    cell.className = 'track';
+    const bar = document.createElement('span');
+    bar.style.width = percent(r,n);
+    if (month === '2009-12-01') bar.style.background = '#b35721';
+    cell.append(bar);
+    row.insertCell().textContent = percent(r,n);
+  }
+  byId('rate').textContent = percent(repeats,total);
+  byId('repeat').textContent = format(repeats);
+  byId('base').textContent = format(total);
+}
+fetch('cohorts.csv').then(response => {
+  if (!response.ok) throw Error();
+  return response.text();
+}).then(csv => {
+  const rows = csv.trim().split(/\r?\n/).slice(1).map(line => {
+    const [month,n,r] = line.split(',');
+    return [month,Number(n),Number(r)];
+  });
+  render(rows);
+  byId('omit').onchange = () => render(rows);
+}).catch(() => {
+  byId('omit').disabled = true;
+  document.querySelector('table').replaceWith('Chart unavailable. Download the CSV to inspect the figures.');
+});
+</script>
+</html>

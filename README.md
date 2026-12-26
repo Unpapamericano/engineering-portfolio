@@ -1,6 +1,6 @@
 # Engineering Portfolio
 
-Explore two worked examples of applied data science: explainable job matching and country-level sales aggregation. The site also links to an experimental scientific research agent.
+[Who buys again within 90 days?](retail/) examines 1,067,371 retail records with DuckDB and Python. The interactive report shows how incomplete customer history changes the benchmark. Other studies cover job matching and country-level sales aggregation.
 
 [View the live portfolio](https://unpapamericano.github.io/engineering-portfolio/)
 
