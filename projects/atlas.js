@@ -54,7 +54,7 @@ function filterDirectory() {
   for (const family of document.querySelectorAll('.family')) {
     family.hidden = !family.querySelector('li:not([hidden])');
   }
-  get('count').textContent = visible ? visible + ' projects shown' : 'No matches. Try another name or area.';
+  get('count').textContent = visible ? visible + (visible === 1 ? ' project shown' : ' projects shown') : 'No matches. Try another name or area.';
 }
 
 function restoreDirectoryState() {

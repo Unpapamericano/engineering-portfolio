@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/</loc></url>
+  <url><loc>https://unpapamericano.github.io/engineering-portfolio/global-explorer.html</loc></url>
+  <url><loc>https://unpapamericano.github.io/engineering-portfolio/privacy.html</loc></url>
+  <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/ai-portfolio.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/app_product_track_prognose.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/autonomous-scientific-agent.html</loc></url>
@@ -17,7 +20,7 @@
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/fastapi-mysql.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/fastapi.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/freecodecampprojects.html</loc></url>
-  <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/index.html</loc></url>
+  <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/inference-fieldnotes.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/job-intelligence-platform.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/model-strategy.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/ms-research-api.html</loc></url>
@@ -28,13 +31,11 @@
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/polars-expert-agent.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/portfolio.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/python_projects.html</loc></url>
+  <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/services.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/skills-copilot-codespaces-vscode.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/symfony_donchoapp.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/tests_chatbot.html</loc></url>
   <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/unpapamericano.html</loc></url>
-  <url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/inference-fieldnotes.html</loc></url>
-  <url><loc>https://unpapamericano.github.io/engineering-portfolio/privacy.html</loc></url>
-  <url><loc>https://unpapamericano.github.io/engineering-portfolio/prompt-safety/index.html</loc></url>
-<url><loc>https://unpapamericano.github.io/engineering-portfolio/projects/services.html</loc></url>
-  <url><loc>https://unpapamericano.github.io/engineering-portfolio/global-explorer.html</loc></url>
+  <url><loc>https://unpapamericano.github.io/engineering-portfolio/prompt-safety/</loc></url>
+  <url><loc>https://unpapamericano.github.io/engineering-portfolio/retail/</loc></url>
 </urlset>

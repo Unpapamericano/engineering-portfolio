@@ -27,3 +27,5 @@ defensive-security-agent	autonomous-scientific-agent	Both address trust boundari
 defensive-security-agent	job-intelligence-platform	Both handle external text and user records; the reusable checks emphasize source trust, authorization and data minimization.
 defensive-security-agent	polars-expert-agent	The data API can use bounded synthetic ingestion tests; the security library organizes evidence and recommends human-reviewed controls.
 defensive-security-agent	engineering-portfolio	The portfolio documents which safeguards are implemented, tested or still proposals so project claims remain evidence-linked.
+retail-retention	polars-expert-agent	Both group sales data. The retail analysis counts buyers across invoices instead of summing sales by country.
+retail-retention	dynamic-pricing-app	Purchase frequency provides context for pricing analysis. Neither study establishes a causal price effect.

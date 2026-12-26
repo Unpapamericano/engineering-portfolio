@@ -1,5 +1,6 @@
 """Build the static project atlas from tab-separated editorial records."""
 import csv
+import runpy
 from collections import defaultdict
 from html import escape as h
 from pathlib import Path
@@ -8,11 +9,10 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "projects"
 OUT.mkdir(exist_ok=True)
-SITE = "https://unpapamericano.github.io/engineering-portfolio/"
 GROUPS = {"Research": "#843f73", "Analytics": "#a94c29", "Systems": "#21588a", "Interfaces": "#16675d"}
 POSITIONS = {
     "Research": [(279,64),(211,81),(155,122),(303,128),(220,148),(119,186)],
-    "Analytics": [(165,226),(262,204),(293,268),(206,291),(258,343),(166,321),(296,390)],
+    "Analytics": [(165,226),(262,204),(293,268),(206,291),(258,343),(166,321),(296,390),(131,277)],
     "Systems": [(356,66),(420,82),(482,124),(347,138),(416,153),(519,187),(471,221),(359,295)],
     "Interfaces": [(359,212),(405,255),(497,268),(344,299),(445,321),(382,356),(341,389),(403,401)],
 }
@@ -35,6 +35,8 @@ for a, b, reason in edges:
 assert set(neighbors) == set(items)
 
 def link(key):
+    if key == "retail-retention":
+        return "../retail/"
     return key.lower() + ".html"
 
 def page(filename, title, summary, body, js=False):
@@ -42,7 +44,7 @@ def page(filename, title, summary, body, js=False):
     (OUT / filename).write_text(f'''<!doctype html>
 <html lang="en"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(title)} | Doncho Panayotov</title><meta name="description" content="{h(summary)}">
-<link rel="canonical" href="{SITE}projects/{filename}"><link rel="icon" href="../favicon.svg">
+<link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="atlas.css">{script}</head><body>
 <a class="skip" href="#content">Skip to content</a><header><nav><a href="../index.html">DP / DATA SCIENCE</a><a href="index.html">Project atlas</a><a href="model-strategy.html">Model strategy</a><a href="../index.html#about">About</a></nav></header>
 <main id="content">{body}</main><footer>Doncho Panayotov · Engineering portfolio · <a href="../privacy.html">Privacy and site information</a></footer></body></html>''', encoding="utf-8")
@@ -55,6 +57,8 @@ def source_url(key, p):
     return f"https://github.com/Unpapamericano/{key}/blob/HEAD/{quote(p['source'])}"
 
 for key, p in items.items():
+    if key == "retail-retention":
+        continue  # The interactive report is its own detail page.
     group, title = p["group"], h(p["title"])
     evidence = source_url(key, p)
     local_source = p["source"].startswith("site:")
@@ -99,8 +103,8 @@ initial_connections = ''.join(
     f'<li><a href="{link(key)}">{h(items[key]["title"])}</a><p>{h(reason)}</p></li>'
     for key, reason in neighbors[first]
 )
-page("index.html","Project atlas","Explore Doncho Panayotov’s projects by engineering function, practical use and shared techniques.", f'''
-<h1>How the projects connect</h1>
+page("index.html","Project atlas","Search 30 projects by Doncho Panayotov, from SQL customer retention analysis to Python APIs and local AI research tools.", f'''
+<h1>Data and AI project atlas</h1>
 <p class="lead">Each point represents one project. Select a point to see what the project does. Follow a line to discover which other project uses a similar method.</p>
 <p><a href="#directory">Browse the project directory ↓</a></p><div class="plate"><div class="drawing"><div class="legend">{legend}</div>{diagram}</div>
 <aside><label id="picker-label" hidden>Choose a project<select id="project-picker">{options}</select></label><p class="kicker" id="tag">{p["group"]} / {p["status"]}</p><h2 id="selected" aria-live="polite">{p["title"]}</h2><p id="purpose">{p["purpose"]}</p><a id="open" class="button" href="{link(first)}">Explore project →</a></aside><section class="map-caption"><h3>Why these projects connect</h3><ul class="related" id="connections">{initial_connections}</ul></section></div>
@@ -111,3 +115,6 @@ page("index.html","Project atlas","Explore Doncho Panayotov’s projects by engi
 <details><summary>Inspect the mathematics and evidence</summary><p><code>P = impact × exposure × exploitability</code> is an ordinal triage index, not a probability. A graph min-cut identifies the lowest modeled hardening-cost boundary separating an entry point from a critical asset. A robust max-min control planner selects authorized controls under a budget and scenario uncertainty.</p>
 <p><strong>Evidence status:</strong> NIST, CISA, FIRST, MITRE and published quantum-computing results provide reviewed foundations. The project's scoring weights, graph costs and scenario-coverage units are new hypotheses, tested only on synthetic examples and not independently reviewed by security experts.</p></details></section>
 <section id="directory"><h2>Project directory</h2><div id="controls" hidden><label>Find a project <input type="search" id="search" placeholder="Name, tool or use case"></label><label>Area <select id="area"><option>All areas</option>{''.join(f'<option>{g}</option>' for g in GROUPS)}</select></label><output id="count" aria-live="polite"></output></div>{directory}</section>''',True)
+
+# Refresh shared metadata after regenerating project pages.
+runpy.run_path(str(ROOT / "tools/publish.py"), run_name="__main__")
