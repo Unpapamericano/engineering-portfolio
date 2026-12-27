@@ -1,6 +1,6 @@
 # Engineering Portfolio
 
-[Who buys again within 90 days?](retail/) examines 1,067,371 retail records with DuckDB and Python. The interactive report shows how incomplete customer history changes the benchmark. Other studies cover job matching and country-level sales aggregation.
+**[Customer Retention Intelligence](https://unpapamericano.github.io/retail-retention-lab/)** examines 1,067,371 original transaction lines with DuckDB and Python. Of 5,249 eligible buyers, 46.90% repeated within 90 days. In cohorts followed through day 180, 29.62% of day-90 non-repeaters returned later. Start with the [cohort overview](retail/), inspect the [source and reproduction steps](https://github.com/Unpapamericano/retail-retention-lab), or review the [methodology and model limitations](https://github.com/Unpapamericano/retail-retention-lab/blob/main/docs/methodology.md).
 
 [View the live portfolio](https://unpapamericano.github.io/engineering-portfolio/)
 
