@@ -8,6 +8,8 @@ This draws on visible 2026 design directions—editorial identity, interaction t
 
 The palette keeps the portfolio's warm paper and burgundy accents while adding forest green and lime for contrast and a distinct visual language for the security work. Project visuals are CSS diagrams, not fabricated product screenshots. The real application screenshots remain linked from their case-study pages.
 
+The favicon and masthead share an original DP monogram. Two connected nodes reference the project atlas and the links between research, data analysis and decision tools. The mark is drawn with vector paths so it does not depend on a font at tab sizes.
+
 ## Interaction and accessibility
 
 - Search submits to the complete project atlas, which reflects query and category in the URL.
