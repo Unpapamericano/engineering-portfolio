@@ -1,5 +1,6 @@
 """Build the static project atlas from tab-separated editorial records."""
 import csv
+import re
 import runpy
 from collections import defaultdict
 from html import escape as h
@@ -34,13 +35,23 @@ for a, b, reason in edges:
     neighbors[b].append((a, reason))
 assert set(neighbors) == set(items)
 
+trails = {}
+for slug, title, summary, keys in rows("trails.tsv"):
+    path = keys.split(",")
+    if (slug in trails or not re.fullmatch(r"[a-z][a-z0-9-]*", slug)
+            or not title.strip() or not summary.strip() or len(set(path)) != len(path)
+            or len(path) < 2 or any(key not in items for key in path)
+            or any(b not in dict(neighbors[a]) for a, b in zip(path, path[1:]))):
+        raise ValueError(f"Invalid atlas trail: {slug}")
+    trails[slug] = (title, summary, path)
+
 def link(key):
     if key == "retail-retention":
         return "../retail/"
     return key.lower() + ".html"
 
 def page(filename, title, summary, body, js=False):
-    script = '<script src="atlas.js" defer></script>' if js else ''
+    script = '<script type="module" src="atlas.js"></script>' if js else ''
     (OUT / filename).write_text(f'''<!doctype html>
 <html lang="en"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(title)} | Doncho Panayotov</title><meta name="description" content="{h(summary)}">
@@ -103,11 +114,33 @@ initial_connections = ''.join(
     f'<li><a href="{link(key)}">{h(items[key]["title"])}</a><p>{h(reason)}</p></li>'
     for key, reason in neighbors[first]
 )
-page("index.html","Project atlas","Search 30 projects by Doncho Panayotov, from SQL customer retention analysis to Python APIs and local AI research tools.", f'''
+trail_cards = ''
+for slug, (title, summary, path) in trails.items():
+    stops = ''.join(f'<li data-stop="{h(key)}"><a href="{link(key)}">{h(items[key]["title"])}</a></li>' for key in path)
+    trail_cards += f'''<article class="trail-card" data-trail="{h(slug)}">
+<h3>{h(title)}</h3><p>{h(summary)}</p>
+<details><summary>See the {len(path)} stops</summary><ol>{stops}</ol></details>
+<a class="trail-start" href="?trail={h(slug)}#atlas-map" hidden>Start route <span class="visually-hidden">{h(title)}</span> →</a></article>'''
+page("index.html","Project atlas",f"Explore {len(items)} projects by Doncho Panayotov through a brain-shaped map, guided routes and a searchable directory.", f'''
 <h1>Data and AI project atlas</h1>
 <p class="lead">Each point represents one project. Select a point to see what the project does. Follow a line to discover which other project uses a similar method.</p>
-<p><a href="#directory">Browse the project directory ↓</a></p><div class="plate"><div class="drawing"><div class="legend">{legend}</div>{diagram}</div>
-<aside><label id="picker-label" hidden>Choose a project<select id="project-picker">{options}</select></label><p class="kicker" id="tag">{p["group"]} / {p["status"]}</p><h2 id="selected" aria-live="polite">{p["title"]}</h2><p id="purpose">{p["purpose"]}</p><a id="open" class="button" href="{link(first)}">Explore project →</a></aside><section class="map-caption"><h3>Why these projects connect</h3><ul class="related" id="connections">{initial_connections}</ul></section></div>
+<p><a href="#guided-trails">Follow a guided route ↓</a> · <a href="#directory">Browse the directory ↓</a></p>
+<section id="guided-trails" aria-labelledby="trail-title"><p class="kicker">Project brain / Guided routes</p>
+<h2 id="trail-title">Follow a connection</h2><p>Choose a question and follow it across projects. Each stop explains how it connects to the last.</p>
+<div class="trail-grid">{trail_cards}</div></section>
+<section id="atlas-map" aria-label="Interactive project map">
+<div id="trail-nav" class="trail-nav" hidden><p class="kicker" id="trail-name"></p>
+<p id="trail-step" role="status"></p><p id="trail-reason"></p>
+<div class="trail-actions"><button type="button" id="trail-prev">← Previous stop</button><button type="button" id="trail-next">Next stop →</button><a id="trail-exit" href="#guided-trails">Leave route</a></div></div>
+<div class="plate"><div class="drawing"><div class="legend">{legend}</div>{diagram}</div>
+<aside><label id="picker-label" hidden>Choose a project<select id="project-picker">{options}</select></label><p class="kicker" id="tag">{p["group"]} / {p["status"]}</p><h2 id="selected" aria-live="polite">{p["title"]}</h2><p id="purpose">{p["purpose"]}</p><a id="open" class="button" href="{link(first)}">Explore project →</a></aside><section class="map-caption"><h3>Why these projects connect</h3><ul class="related" id="connections">{initial_connections}</ul></section></div></section>
+<section id="quantum-lab" class="qubit-lab" aria-labelledby="qubit-title">
+<p class="kicker">Project brain / Methods playground</p><h2 id="qubit-title">One-qubit playground</h2>
+<p>Rotate a single qubit initially in <code>|0⟩</code> and compare the expected probability of measuring <code>1</code> with a sample. At 90°, outcomes <code>0</code> and <code>1</code> are equally likely; a finite sample need not split evenly.</p>
+<form hidden><div class="trail-actions"><label>Rotation in degrees <input name="rotation" type="range" min="0" max="180" value="90"></label>
+<label>Sample size <select name="shots"><option>32</option><option selected>256</option><option>1024</option></select></label>
+<button type="submit">Run simulation</button></div><output id="qubit-theory" aria-live="polite"></output><p id="qubit-result" role="status"></p></form>
+<p><strong>Simulation only.</strong> Uses a fixed seed in your browser. No quantum hardware, cloud request, account or telemetry.</p></section>
 <section class="security-overview" id="defensive-security"><p class="kicker">Shared capability / Security engineering</p><h2>Defensive security across the project network</h2>
 <p>A document, a job posting and an uploaded CSV all bring outside data into a project. The security prototype helps a reviewer decide where to check permissions and which safeguards to examine first.</p>
 <ul><li><a href="defensive-security-agent.html">Defensive Security Evidence Agent</a> — local library and deterministic review workflow.</li>

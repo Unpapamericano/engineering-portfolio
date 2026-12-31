@@ -22,3 +22,29 @@
 .map-caption { grid-column: 1 / -1; padding: 1rem clamp(1rem, 3vw, 2rem); background: white; border-top: 1px solid #ded5d6; }
 .map-caption h3 { margin: .25em 0 .75em; }
 #connections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .4rem 1.5rem; }
+
+#guided-trails { margin-block: 2rem; }
+#guided-trails h2 { margin: .35rem 0 .75rem; }
+.trail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); gap: 1rem; }
+.trail-card { display: flex; flex-direction: column; padding: 1.15rem; background: white; border: 1px solid #ded5d6; border-top: 3px solid #70233e; border-radius: 6px; }
+.trail-card h3 { margin: 0; font-size: 1.2rem; }
+.trail-card p { margin: .6rem 0; }
+.trail-card details { margin-top: auto; }
+.trail-card summary { cursor: pointer; min-height: 2rem; }
+.trail-start:not([hidden]) { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 680; }
+.trail-nav:not([hidden]) { padding: .9rem 1.15rem; background: #f0e8ef; border: 1px solid #cabaC9; border-radius: 6px; }
+.trail-nav p { margin: .2rem 0 .6rem; }
+#trail-step { font-weight: 720; }
+.trail-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.trail-actions button, .trail-actions a { min-height: 2.75rem; padding: .6rem .8rem; }
+.trail-actions button { background: white; color: #372839; border: 1px solid #a6929a; border-radius: 4px; font: inherit; cursor: pointer; }
+.trail-actions button:disabled { background: #e7dde5; color: #645464; cursor: default; }
+.trail-actions button:focus-visible, .trail-card summary:focus-visible { outline: 3px solid #874184; outline-offset: 3px; }
+.trail-edge, .fiber.trail-edge.on { stroke: #762444; stroke-width: 3.5; stroke-dasharray: 6 3; opacity: 1; }
+.neuron.trail-node:not(.active) .soma { stroke: #762444; stroke-width: 2.5; }
+.qubit-lab { margin: 2rem 0 3rem; padding: 1.15rem; background: white; border: 1px solid #ded5d6; border-radius: 6px; }
+.qubit-lab h2 { margin: .35rem 0 .75rem; }
+.qubit-lab p { max-width: 70ch; }
+.qubit-lab input[type=range] { width: min(13rem, 100%); accent-color: #70233e; }
+#qubit-theory { display: block; margin-top: .8rem; font-weight: 680; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
