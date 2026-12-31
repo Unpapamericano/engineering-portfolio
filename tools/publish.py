@@ -53,9 +53,11 @@ def enrich(path, text, url):
     if len(re.findall(r'<h1\b', body)) != 1:
         raise ValueError(f'Expected one H1 in {path}')
     head = re.sub(r'\n?<!-- discovery -->.*?<!-- /discovery -->', '', head, flags=re.S)
+    language = re.search(r'<html\b[^>]*\blang="([A-Za-z-]+)"', head)
     graph = [PERSON, SITE]
     page = {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': title,
-            'description': description, 'inLanguage': 'en', 'author': {'@id': PERSON['@id']},
+            'description': description, 'inLanguage': language.group(1) if language else 'en',
+            'author': {'@id': PERSON['@id']},
             'isPartOf': {'@id': SITE['@id']}}
     graph.append(page)
     if path == 'index.html':

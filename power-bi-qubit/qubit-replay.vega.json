@@ -1,0 +1,68 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Replay one imported browser simulation; no random data are generated in this visual.",
+  "width": 620,
+  "height": 250,
+  "padding": {"top": 104, "left": 52, "right": 12, "bottom": 44},
+  "autosize": {"type": "fit", "contains": "padding", "resize": true},
+  "background": "#ffffff",
+  "data": [
+    {"name": "dataset"},
+    {
+      "name": "ordered", "source": "dataset", "transform": [
+        {"type": "window", "sort": {"field": "shot_index", "order": "ascending"}, "ops": ["row_number", "sum"], "fields": [null, "outcome"], "as": ["position", "ones"], "frame": [null, 0], "ignorePeers": true},
+        {"type": "formula", "as": "fraction", "expr": "datum.ones / datum.position"},
+        {"type": "formula", "as": "bad", "expr": "isString(datum.simulation_id) && length(datum.simulation_id) > 0 && datum.source === 'browser_simulator' && datum.shot_index === datum.position && (datum.outcome === 0 || datum.outcome === 1) && isNumber(datum.angle_degrees) && datum.angle_degrees >= 0 && datum.angle_degrees <= 180 && isNumber(datum.shot_count) && floor(datum.shot_count) === datum.shot_count && datum.shot_count >= 1 && datum.shot_count <= 1024 && datum.seed === 17 ? 0 : 1"}
+      ]
+    },
+    {
+      "name": "runs", "source": "ordered", "transform": [
+        {"type": "aggregate", "groupby": ["simulation_id", "angle_degrees", "shot_count"], "fields": [null, "bad"], "ops": ["count", "sum"], "as": ["loaded", "invalid"]}
+      ]
+    },
+    {
+      "name": "revealed", "source": "ordered", "transform": [
+        {"type": "filter", "expr": "valid && datum.position <= shown"},
+        {"type": "collect", "sort": {"field": "position", "order": "ascending"}}
+      ]
+    },
+    {"name": "marker", "source": "revealed", "transform": [{"type": "filter", "expr": "datum.position === shown"}]}
+  ],
+  "signals": [
+    {"name": "oneRun", "update": "length(data('runs')) === 1"},
+    {"name": "run", "update": "oneRun ? data('runs')[0] : null"},
+    {"name": "valid", "update": "oneRun && run.invalid === 0 && run.loaded === run.shot_count"},
+    {"name": "total", "update": "valid ? run.loaded : 0"},
+    {"name": "expected", "update": "valid ? pow(sin(run.angle_degrees * 3.141592653589793 / 360), 2) : 0"},
+    {"name": "running", "value": false, "on": [
+      {"events": "@play:click", "update": "valid ? !running || progress >= 100 : false"},
+      {"events": {"signal": "run"}, "update": "false"}
+    ]},
+    {"name": "progress", "value": 0, "bind": {"input": "range", "min": 0, "max": 100, "step": 1, "name": "Replay position (%) "}, "on": [
+      {"events": {"signal": "run"}, "update": "0"},
+      {"events": "@play:click", "update": "progress >= 100 ? 0 : progress"},
+      {"events": "timer{50}", "update": "valid && running && progress < 100 ? min(100, progress + 1) : progress"}
+    ]},
+    {"name": "shown", "update": "valid ? floor(total * progress / 100) : 0"},
+    {"name": "current", "update": "length(data('marker')) ? data('marker')[0] : null"},
+    {"name": "message", "update": "!oneRun ? 'Select exactly one simulation_id in a Power BI slicer.' : !valid ? 'Incomplete or invalid data: use every shot exactly once and clear shot filters.' : current ? format(current.ones, 'd') + ' ones / ' + format(shown, 'd') + ' shots · ' + format(current.fraction, '.1%') + ' observed · ' + format((current.fraction - expected) * 100, '+.1f') + ' pp vs expected' : 'Ready: ' + format(total, 'd') + ' imported measurements. Select Play or move the slider.'"}
+  ],
+  "scales": [
+    {"name": "shots", "type": "linear", "domain": {"signal": "[1, max(total, 2)]"}, "range": "width", "nice": false, "zero": false},
+    {"name": "ratio", "type": "linear", "domain": [0, 1], "range": "height", "nice": false}
+  ],
+  "axes": [
+    {"orient": "bottom", "scale": "shots", "title": "Shot number", "tickCount": 7, "format": "d", "tickMinStep": 1},
+    {"orient": "left", "scale": "ratio", "title": "Cumulative proportion of ones", "format": ".0%", "tickCount": 5, "grid": true, "gridColor": "#e9ddeb"}
+  ],
+  "marks": [
+    {"type": "text", "encode": {"update": {"x": {"value": 0}, "y": {"value": -82}, "text": {"signal": "valid ? 'Simulated qubit replay · ' + run.angle_degrees + '°' : 'Simulated qubit replay'"}, "fontSize": {"value": 17}, "fontWeight": {"value": 700}, "fill": {"value": "#302637"}}}},
+    {"type": "text", "encode": {"update": {"x": {"value": 0}, "y": {"value": -57}, "text": {"signal": "message"}, "limit": {"signal": "width"}, "fontSize": {"value": 12}, "fill": {"value": "#302637"}}}},
+    {"name": "play", "type": "rect", "encode": {"update": {"x": {"value": 0}, "x2": {"value": 92}, "y": {"value": -44}, "y2": {"value": -13}, "fill": {"value": "#70233e"}, "cornerRadius": {"value": 4}, "opacity": {"signal": "valid ? 1 : 0"}, "cursor": {"value": "pointer"}}}},
+    {"type": "text", "interactive": false, "encode": {"update": {"x": {"value": 46}, "y": {"value": -28}, "baseline": {"value": "middle"}, "align": {"value": "center"}, "text": {"signal": "progress >= 100 ? 'Replay' : running ? 'Pause' : 'Play'"}, "fill": {"value": "white"}, "opacity": {"signal": "valid ? 1 : 0"}}}},
+    {"type": "text", "encode": {"update": {"x": {"value": 108}, "y": {"value": -24}, "text": {"signal": "'Dashed: theoretical P(1) = ' + format(expected, '.1%')"}, "limit": {"signal": "max(0, width - 108)"}, "fontSize": {"value": 12}, "fill": {"value": "#554955"}, "opacity": {"signal": "valid ? 1 : 0"}}}},
+    {"type": "rule", "encode": {"update": {"x": {"value": 0}, "x2": {"signal": "width"}, "y": {"scale": "ratio", "signal": "expected"}, "stroke": {"value": "#265a68"}, "strokeWidth": {"value": 2}, "strokeDash": {"value": [6, 4]}, "opacity": {"signal": "valid ? 1 : 0"}}}},
+    {"type": "line", "from": {"data": "revealed"}, "encode": {"update": {"x": {"field": "position", "scale": "shots"}, "y": {"field": "fraction", "scale": "ratio"}, "stroke": {"value": "#70233e"}, "strokeWidth": {"value": 2}}}},
+    {"type": "symbol", "from": {"data": "marker"}, "encode": {"update": {"x": {"field": "position", "scale": "shots"}, "y": {"field": "fraction", "scale": "ratio"}, "fill": {"value": "#70233e"}, "size": {"value": 72}, "tooltip": {"signal": "{Shot: datum.position, 'Measured bit': datum.outcome, Ones: datum.ones, 'Observed proportion': format(datum.fraction, '.2%'), 'Expected proportion': format(expected, '.2%')}"}}}}
+  ]
+}

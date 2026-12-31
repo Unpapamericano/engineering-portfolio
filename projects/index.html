@@ -131,7 +131,12 @@
 <p>Rotate a single qubit initially in <code>|0⟩</code> and compare the expected probability of measuring <code>1</code> with a sample. At 90°, outcomes <code>0</code> and <code>1</code> are equally likely; a finite sample need not split evenly.</p>
 <form hidden><div class="trail-actions"><label>Rotation in degrees <input name="rotation" type="range" min="0" max="180" value="90"></label>
 <label>Sample size <select name="shots"><option>32</option><option selected>256</option><option>1024</option></select></label>
-<button type="submit">Run simulation</button></div><output id="qubit-theory" aria-live="polite"></output><p id="qubit-result" role="status"></p></form>
+<button type="submit">Run simulation</button></div><output id="qubit-theory" aria-live="polite"></output><p id="qubit-result" role="status"></p>
+<label class="export-option"><input name="autoDownload" type="checkbox"> Download a Power BI CSV after each simulation</label>
+<div id="qubit-exports" class="trail-actions" hidden><label>Simulation to export <select name="run"></select></label>
+<button type="button" id="qubit-download">Download shot data</button></div>
+<p class="export-note">The latest 20 runs stay in this tab until it is closed or refreshed. Each CSV contains the exact sample shown, in shot order.</p></form>
+<p><a href="qubit-power-bi.html">Set up the interactive Power BI replay →</a></p>
 <p><strong>Simulation only.</strong> Uses a fixed seed in your browser. No quantum hardware, cloud request, account or telemetry.</p></section>
 <section class="security-overview" id="defensive-security"><p class="kicker">Shared capability / Security engineering</p><h2>Defensive security across the project network</h2>
 <p>A document, a job posting and an uploaded CSV all bring outside data into a project. The security prototype helps a reviewer decide where to check permissions and which safeguards to examine first.</p>
