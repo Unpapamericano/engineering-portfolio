@@ -14,13 +14,13 @@
 
 ## Local preview
 
-From the repository root, start a loopback-only static server with python -m http.server 8000 --bind 127.0.0.1, then open http://127.0.0.1:8000/. The HTML, stylesheet, scripts and screenshots are static files; no backend, account or external font service is needed. See the [design notes](DESIGN.md) and [license](LICENSE).
+From the repository root, start a loopback-only static server with `python tools/preview.py --port 8000`, then open `http://127.0.0.1:8000/`. The preview serves JavaScript modules with the right MIME type on Windows too. The HTML, stylesheet, scripts and screenshots are static files; no backend, account or external font service is needed. See the [design notes](DESIGN.md) and [license](LICENSE).
 
 ## Project atlas
 
-[Explore the interactive project atlas](https://unpapamericano.github.io/engineering-portfolio/projects/). The brain diagram and searchable directory lead to individual project pages. Each connection describes a shared technique or use case. Public examples of private projects link to the published case studies.
+[Explore the interactive project atlas](https://unpapamericano.github.io/engineering-portfolio/projects/). The brain diagram and searchable directory lead to individual project pages. Each connection describes a shared technique or use case. The [guided routes](projects/index.html#guided-trails) highlight adjacent projects in sequence and keep the active stop in the URL. The ordered stops remain browsable without JavaScript. Public examples of private projects link to the published case studies.
 
-The editorial records live in `atlas/projects.tsv` and `atlas/connections.tsv`. To add a project, supply its record, a diagram position in its group and an explained connection. Run `python atlas/build.py` from the repository root and commit the regenerated HTML under `projects/`. The site runs as static files on GitHub Pages.
+The editorial records live in `atlas/projects.tsv`, `atlas/connections.tsv` and `atlas/trails.tsv`. The generator validates each route against the existing connections. To add a project, supply its record, a diagram position in its group and an explained connection. Run `python atlas/build.py` from the repository root and commit the regenerated HTML under `projects/`. The site runs as static files on GitHub Pages. The [one-qubit playground](projects/index.html#quantum-lab) compares an analytical probability with reproducible samples in the browser. It does not submit jobs to a QPU or send data to a cloud API.
 
 ## Interactive project discovery
 
@@ -32,7 +32,7 @@ From the repository root, run `bun tools/verify.mjs` with Go on PATH. Tested wit
 
 The command runs the service planner, prompt safety and defensive security suites, tests the sitemap validator, then checks every HTML file directly in the repository root, `projects/`, and `prompt-safety/` against sitemap.xml. It stops on failure. The check compares exact filenames even on Windows, rejects duplicate destinations and checks the published URL prefix. It makes no HTTP requests.
 
-To run just the JavaScript checks with Node, use `node --test projects/services.test.mjs prompt-safety/test.mjs security-defense/test/core.test.mjs security-defense/test/site.test.mjs`. To inspect the sitemap separately, use `go run tools/sitemap.go`.
+To run just the JavaScript checks with Node, use `node --test projects/services.test.mjs projects/atlas-trails.test.mjs prompt-safety/test.mjs security-defense/test/core.test.mjs security-defense/test/site.test.mjs`. To inspect the sitemap separately, use `go run tools/sitemap.go`.
 
 ## Publishing and discovery
 

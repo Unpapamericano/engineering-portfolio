@@ -1,0 +1,3 @@
+evidence	From sources to a decision	Follow evidence through retrieval, review, tabular analysis and an interpretable metric.	document-qa,autonomous-scientific-agent,polars-expert-agent,retail-retention
+workflows	From intake to a workflow	Compare how an input becomes a validated task, a tracked opportunity and a persistent record.	php_symfony_Inventory_Managment_System_Doncho_Panayotov,deno-todo-api,job-intelligence-platform,fastapi-mysql
+pricing	From price prediction to buyer behavior	Compare a small pricing example with a cohort study; prediction and repeat behavior do not establish a causal price effect.	App_product_Track_prognose,dynamic-pricing-app,retail-retention,polars-expert-agent
