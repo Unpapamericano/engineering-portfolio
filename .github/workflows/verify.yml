@@ -24,3 +24,7 @@ jobs:
         run: |
           go version
           bun tools/verify.mjs
+      - name: Validate the Power BI replay data and animation
+        run: |
+          npm ci --prefix power-bi-qubit --ignore-scripts
+          npm test --prefix power-bi-qubit

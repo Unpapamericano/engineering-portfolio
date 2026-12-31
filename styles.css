@@ -28,7 +28,7 @@ button { color: inherit; }
 .site-header { position: relative; z-index: 2; border-bottom: 1px solid var(--line); background: rgba(244,241,232,.94); }
 .top-nav { min-height: 82px; display: flex; align-items: center; gap: 2rem; }
 .brand { display: inline-flex; gap: .75rem; align-items: center; color: var(--ink); text-decoration: none; font-size: .75rem; line-height: 1.15; font-weight: 760; letter-spacing: .04em; text-transform: uppercase; }
-.brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--forest); color: var(--lime); font-family: Georgia, serif; font-size: 1rem; letter-spacing: -.05em; }
+.brand-mark { display: block; width: 42px; height: 42px; flex: none; }
 .nav-links { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 2.5rem); margin-left: auto; }
 .nav-links a, .nav-contact { color: var(--ink); text-decoration: none; font-size: .88rem; font-weight: 650; }
 .nav-links a:hover, .nav-contact:hover { color: var(--berry); }

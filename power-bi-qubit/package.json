@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-qubit-replay-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test replay.test.mjs"
+  },
+  "devDependencies": {
+    "vega": "6.5.0"
+  }
+}
